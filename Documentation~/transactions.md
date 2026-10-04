@@ -7,10 +7,10 @@ PlayTradeX supports native EVM currency operations and
 transaction-producing smart contract operations through its Unity C#
 API.
 
-`0.8.0-alpha` retains network-aware execution and support for both the
+`0.9.0-alpha` retains network-aware execution and support for both the
 PlayTradeX identity wallet and configured external wallets.
 
-> **Documentation target:** PlayTradeX `0.8.0-alpha` · Unity `6000.3`  
+> **Documentation target:** PlayTradeX `0.9.0-alpha` · Unity `6000.3`\
 > PlayTradeX must be initialized before transaction APIs are used.
 
 ------------------------------------------------------------------------
@@ -37,7 +37,7 @@ Use the generated `GeneratedNetworks` and `GeneratedWallets` identifiers
 where appropriate.
 
 The included sample is the compile-ready reference for the exact
-`0.8.0-alpha` Unity overloads.
+`0.9.0-alpha` Unity overloads.
 
 ------------------------------------------------------------------------
 
@@ -112,7 +112,7 @@ string readable =
 
 ## Native Balance
 
-Native balance queries are network-aware in `0.8.0-alpha`.
+Native balance queries are network-aware in `0.9.0-alpha`.
 
 Select the configured network whose native currency balance should be
 queried and, where the API path requires a wallet selection, select the
@@ -156,10 +156,10 @@ string amountWei =
 
 A transfer selects:
 
-- Network ID
-- Destination address
-- Exact base-unit amount
-- PlayTradeX identity wallet or configured external wallet
+-   Network ID
+-   Destination address
+-   Exact base-unit amount
+-   PlayTradeX identity wallet or configured external wallet
 
 The native SDK constructs and executes the transaction using the
 selected execution context.
@@ -196,13 +196,13 @@ PlayTradeX supports application-controlled transaction consent.
 Before a transaction continues, the application can present information
 such as:
 
-- Contract or destination
-- Function
-- Parameters
-- Value
-- Estimated gas
-- Preparation status
-- Simulation information/errors where available
+-   Contract or destination
+-   Function
+-   Parameters
+-   Value
+-   Estimated gas
+-   Preparation status
+-   Simulation information/errors where available
 
 Approve a pending transaction:
 
@@ -231,7 +231,7 @@ The included sample demonstrates the transaction-consent flow.
 ## Submission Responses and Mined Events
 
 `SendEth` and transaction-producing contract writes have two distinct
-observable stages in `0.8.0-alpha`.
+observable stages in `0.9.0-alpha`.
 
 ### Submission Response
 
@@ -298,6 +298,20 @@ data while diagnosing failures.
 
 ------------------------------------------------------------------------
 
+## `0.9.0-alpha` Submission Recovery
+
+Before submission, PlayTradeX derives the expected transaction hash from
+the signed raw transaction. If a submission request has already been
+dispatched but its response is lost, malformed, or otherwise ambiguous,
+the SDK can use that expected hash to continue receipt monitoring and
+reconciliation instead of immediately releasing nonce ownership.
+
+This behavior is internal. The public submission callback remains a
+submission result, while a later mined event remains the terminal
+`Confirmed` / `Reverted` notification.
+
+------------------------------------------------------------------------
+
 ## Transaction Lifecycle and Nonce Coordination
 
 `0.7.0-alpha` introduced internal lifecycle coordination for
@@ -322,7 +336,7 @@ mean one transaction waits for another transaction to be mined.
 
 Networks can contain multiple RPC URLs.
 
-In `0.8.0-alpha`, PlayTradeX validates RPC endpoints against the
+In `0.9.0-alpha`, PlayTradeX validates RPC endpoints against the
 configured network Chain ID before accepting them for execution. An
 endpoint that reports the wrong chain is rejected.
 
@@ -343,7 +357,7 @@ Transaction preparation resolves and retains its selected RPC so that
 approval/submission continues with the prepared endpoint rather than
 unnecessarily rebalancing after user consent.
 
-> `0.8.0-alpha` combines latency-aware smart routing with RPC
+> `0.9.0-alpha` combines latency-aware smart routing with RPC
 > validation, health tracking, automatic failover, and endpoint
 > recovery.
 
@@ -352,33 +366,33 @@ requests, or become unavailable independently of PlayTradeX.
 
 When diagnosing an operation, verify:
 
-- Correct network ID
-- Correct Chain ID
-- RPC reachability
-- Wallet balance
-- Sufficient native currency for gas
-- Destination/contract address
-- Transaction preparation/simulation errors
+-   Correct network ID
+-   Correct Chain ID
+-   RPC reachability
+-   Wallet balance
+-   Sufficient native currency for gas
+-   Destination/contract address
+-   Transaction preparation/simulation errors
 
 ------------------------------------------------------------------------
 
 ## Transaction Integration Guidelines
 
-- Wait for successful SDK initialization.
-- Use configured network IDs.
-- Use configured wallet IDs instead of exposing private keys in gameplay
-  code.
-- Convert human-readable values with `PlayTradeXUnits`.
-- Avoid `float` and `double` for exact blockchain values.
-- Validate destination addresses and application input.
-- Present meaningful transaction information before approval.
-- Treat preparation/simulation failures separately from user denial.
-- Handle unsuccessful submission responses explicitly.
-- Subscribe to `TransactionMined` when the application needs the later
-  mined receipt/status.
-- Use HTTPS RPC endpoints.
-- Never log private keys or wallet passwords.
-- Test with test networks and test assets before production use.
+-   Wait for successful SDK initialization.
+-   Use configured network IDs.
+-   Use configured wallet IDs instead of exposing private keys in
+    gameplay code.
+-   Convert human-readable values with `PlayTradeXUnits`.
+-   Avoid `float` and `double` for exact blockchain values.
+-   Validate destination addresses and application input.
+-   Present meaningful transaction information before approval.
+-   Treat preparation/simulation failures separately from user denial.
+-   Handle unsuccessful submission responses explicitly.
+-   Subscribe to `TransactionMined` when the application needs the later
+    mined receipt/status.
+-   Use HTTPS RPC endpoints.
+-   Never log private keys or wallet passwords.
+-   Test with test networks and test assets before production use.
 
 ------------------------------------------------------------------------
 

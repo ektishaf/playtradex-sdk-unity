@@ -11,11 +11,11 @@ execution, and platform-specific code into gameplay systems.
 The Unity package provides a developer-friendly C# layer while the core
 blockchain functionality remains inside the native PlayTradeX SDK.
 
-> **Current Release:** `0.8.0-alpha`  
-> **Unity:** `6000.3`  
-> **Status:** Alpha / Pre-release  
-> **Supported Platforms:** Windows x64 and Android arm64-v8a  
-> **Configuration:** `Edit > Project Settings > PlayTradeX`  
+> **Current Release:** `0.9.0-alpha`\
+> **Unity:** `6000.3`\
+> **Status:** Alpha / Pre-release\
+> **Supported Platforms:** Windows x64 and Android arm64-v8a\
+> **Configuration:** `Edit > Project Settings > PlayTradeX`\
 > **Stable Target:** `1.0.0` planned for December
 
 ------------------------------------------------------------------------
@@ -31,33 +31,43 @@ PlayTradeX puts those responsibilities behind a Unity-oriented SDK so
 game code can work with **configured networks**, **wallet IDs**, and
 familiar asynchronous operations.
 
-`0.8.0-alpha` expands the SDK foundation with:
+`0.9.0-alpha` hardens the SDK foundation for production-oriented Alpha
+testing with:
 
-- Request Pipeline with independent concurrent work and network-scoped
-  sequential queues
-- Adaptive RPC Scoring using latency, reliability, consecutive-failure
-  penalties, and controlled exploration
-- Internal transaction lifecycle registry and signer/network
-  coordination
-- Concurrent nonce reservation for approved transactions
-- Consent, signing, submission, submitted, confirmed, and reverted
-  lifecycle coordination
-- Background transaction receipt monitoring
-- Mined transaction events for `SendEth` and `Write`
-- Separate submission callbacks and later `Confirmed` / `Reverted`
-  events with receipts
-- Public C++, C ABI, and Unity C# transaction event bridges
-- `PlayTradeXUnity.TransactionMined` for application-facing Unity
-  integration
-- Multi-network EVM configuration
-- Multiple RPC endpoints per network
-- Latency-aware smart RPC routing across healthy eligible endpoints
-- Automatic RPC validation, failover, cooldown, and endpoint re-entry
-- Multiple application-managed wallets
-- Identity-wallet and external-wallet execution
-- Built-in EVM testnet presets and generated network/wallet constants
-- Centralized Unity Project Settings
-- Windows x64 and Android arm64-v8a Alpha support
+-   Request Pipeline with independent concurrent work and network-scoped
+    sequential queues
+-   Adaptive RPC Scoring using latency, reliability, consecutive-failure
+    penalties, and controlled exploration
+-   Internal transaction lifecycle registry and signer/network
+    coordination
+-   Concurrent nonce reservation for approved transactions
+-   Consent, signing, submission, submitted, confirmed, and reverted
+    lifecycle coordination
+-   Background transaction receipt monitoring
+-   Mined transaction events for `SendEth` and `Write`
+-   Separate submission callbacks and later `Confirmed` / `Reverted`
+    events with receipts
+-   Public C++, C ABI, and Unity C# transaction event bridges
+-   `PlayTradeXUnity.TransactionMined` for application-facing Unity
+    integration
+-   Deterministic local signed-transaction hash calculation before
+    submission
+-   Ambiguous submission recovery using the locally derived transaction
+    hash
+-   Safe nonce reconciliation when broadcast outcome is uncertain
+-   Hardened request-pipeline, receipt-monitor, and
+    reconciliation-monitor shutdown behavior
+-   Sensitive wallet, signing, request-header, and temporary-data
+    cleanup improvements
+-   Multi-network EVM configuration
+-   Multiple RPC endpoints per network
+-   Latency-aware smart RPC routing across healthy eligible endpoints
+-   Automatic RPC validation, failover, cooldown, and endpoint re-entry
+-   Multiple application-managed wallets
+-   Identity-wallet and external-wallet execution
+-   Built-in EVM testnet presets and generated network/wallet constants
+-   Centralized Unity Project Settings
+-   Windows x64 and Android arm64-v8a Alpha support
 
 ------------------------------------------------------------------------
 
@@ -65,78 +75,78 @@ familiar asynchronous operations.
 
 ## Blockchain
 
-- Native EVM blockchain integration
-- Multiple configured EVM networks
-- Multiple RPC endpoints per network
-- Latency-aware smart RPC routing
-- Successful-operation latency measurement and adaptive endpoint
-  preference
-- Automatic RPC endpoint validation and failover
-- Chain ID validation with wrong-network endpoint rejection
-- RPC validation caching and temporary-failure cooldown/re-entry
-- Runtime RPC health cooldown and automatic re-entry
-- Concurrent RPC validation synchronization and in-flight reservation
-  protection
-- Generation-safe load-balancer cursor management
-- Independent load-balancer state for distinct RPC pools
-- Native currency balance queries
-- Native currency transfers
-- Read-only smart contract calls
-- Transaction-producing smart contract writes
-- Network-aware execution
-- Application-controlled transaction consent
-- Asynchronous blockchain operations
-- Exact string-based blockchain unit conversion
+-   Native EVM blockchain integration
+-   Multiple configured EVM networks
+-   Multiple RPC endpoints per network
+-   Latency-aware smart RPC routing
+-   Successful-operation latency measurement and adaptive endpoint
+    preference
+-   Automatic RPC endpoint validation and failover
+-   Chain ID validation with wrong-network endpoint rejection
+-   RPC validation caching and temporary-failure cooldown/re-entry
+-   Runtime RPC health cooldown and automatic re-entry
+-   Concurrent RPC validation synchronization and in-flight reservation
+    protection
+-   Generation-safe load-balancer cursor management
+-   Independent load-balancer state for distinct RPC pools
+-   Native currency balance queries
+-   Native currency transfers
+-   Read-only smart contract calls
+-   Transaction-producing smart contract writes
+-   Network-aware execution
+-   Application-controlled transaction consent
+-   Asynchronous blockchain operations
+-   Exact string-based blockchain unit conversion
 
 ## Wallets
 
-- Native PlayTradeX identity wallet
-- Multiple application-managed external wallets
-- Wallet generation from Unity Project Settings
-- Developer-defined wallet IDs
-- Secure platform storage for the PlayTradeX identity wallet
-- Encrypted wallet export and import
-- Android Keystore integration
-- Android Storage Access Framework integration
-- Android `content://` wallet file support
+-   Native PlayTradeX identity wallet
+-   Multiple application-managed external wallets
+-   Wallet generation from Unity Project Settings
+-   Developer-defined wallet IDs
+-   Secure platform storage for the PlayTradeX identity wallet
+-   Encrypted wallet export and import
+-   Android Keystore integration
+-   Android Storage Access Framework integration
+-   Android `content://` wallet file support
 
 ## Unity Developer Experience
 
-- Centralized `Project Settings > PlayTradeX` configuration
-- Built-in EVM testnet presets
-- Generated `GeneratedNetworks` constants
-- Generated `GeneratedWallets` constants
-- Automatic settings asset initialization
-- Automatic generated-folder initialization
-- ABI Converter Editor utility
-- SDK About window
-- SDK update tooling
-- Installation and revision information
-- Unity main-thread callback dispatch
-- Included sample scene and scripts
+-   Centralized `Project Settings > PlayTradeX` configuration
+-   Built-in EVM testnet presets
+-   Generated `GeneratedNetworks` constants
+-   Generated `GeneratedWallets` constants
+-   Automatic settings asset initialization
+-   Automatic generated-folder initialization
+-   ABI Converter Editor utility
+-   SDK About window
+-   SDK update tooling
+-   Installation and revision information
+-   Unity main-thread callback dispatch
+-   Included sample scene and scripts
 
 ## Native Platform Integration
 
-- Windows x64
-- Android arm64-v8a
-- Android API Level 26+
-- HTTPS/TLS certificate verification
-- Native C++ SDK underneath the Unity integration
-- C ABI bridge for Unity/native interoperability
+-   Windows x64
+-   Android arm64-v8a
+-   Android API Level 26+
+-   HTTPS/TLS certificate verification
+-   Native C++ SDK underneath the Unity integration
+-   C ABI bridge for Unity/native interoperability
 
 ------------------------------------------------------------------------
 
 # Platform Support
 
-| Platform | Architecture | `0.8.0-alpha`       |
-|----------|--------------|---------------------|
-| Windows  | x64          | **Alpha Supported** |
-| Android  | arm64-v8a    | **Alpha Supported** |
-| macOS    | —            | Planned             |
-| Linux    | —            | Planned             |
-| iOS      | —            | Planned             |
+  Platform   Architecture   `0.9.0-alpha`
+  ---------- -------------- ---------------------
+  Windows    x64            **Alpha Supported**
+  Android    arm64-v8a      **Alpha Supported**
+  macOS      ---            Planned
+  Linux      ---            Planned
+  iOS        ---            Planned
 
-Windows and Android are the supported targets for `0.8.0-alpha`.
+Windows and Android are the supported targets for `0.9.0-alpha`.
 
 ------------------------------------------------------------------------
 
@@ -155,12 +165,12 @@ Choose:
 Enter:
 
 ``` text
-https://github.com/ektishaf/playtradex-sdk-unity.git#v0.8.0-alpha
+https://github.com/ektishaf/playtradex-sdk-unity.git#v0.9.0-alpha
 ```
 
 Using the tagged release is strongly recommended.
 
-The `#v0.8.0-alpha` revision pins the project to this exact SDK release
+The `#v0.9.0-alpha` revision pins the project to this exact SDK release
 instead of following changes on the repository branch.
 
 ## `manifest.json`
@@ -171,7 +181,7 @@ You can also add PlayTradeX directly to the project's
 ``` json
 {
   "dependencies": {
-    "com.playtradex.sdk": "https://github.com/ektishaf/playtradex-sdk-unity.git#v0.8.0-alpha"
+    "com.playtradex.sdk": "https://github.com/ektishaf/playtradex-sdk-unity.git#v0.9.0-alpha"
   }
 }
 ```
@@ -180,21 +190,21 @@ You can also add PlayTradeX directly to the project's
 
 # Requirements
 
-- Unity `6000.3`
-- Windows x64 or Android arm64-v8a
-- Android API Level 26 or newer
-- Internet access for blockchain operations
-- At least one configured EVM network
-- At least one valid HTTPS RPC endpoint for every network you intend to
-  use
-- Multiple RPC endpoints per network are recommended when failover is
-  desired
+-   Unity `6000.3`
+-   Windows x64 or Android arm64-v8a
+-   Android API Level 26 or newer
+-   Internet access for blockchain operations
+-   At least one configured EVM network
+-   At least one valid HTTPS RPC endpoint for every network you intend
+    to use
+-   Multiple RPC endpoints per network are recommended when failover is
+    desired
 
 ------------------------------------------------------------------------
 
 # Quick Start
 
-`0.8.0-alpha` retains centralized network and wallet configuration in
+`0.9.0-alpha` retains centralized network and wallet configuration in
 Unity Project Settings and adds **automatic RPC validation and
 failover** across the RPC endpoints configured for each network.
 
@@ -299,16 +309,26 @@ Networks are configured under:
 
 Each network configuration can contain:
 
-| Setting              | Purpose                                                                         |
-|----------------------|---------------------------------------------------------------------------------|
-| `ID`                 | Developer-facing unique network identifier                                      |
-| `Network Name`       | Human-readable network name                                                     |
-| `RPC URLs`           | One or more RPC endpoints                                                       |
-| `Chain ID`           | EVM chain ID                                                                    |
-| `Symbol`             | Native currency symbol                                                          |
-| `Block Explorer URL` | Explorer base URL                                                               |
-| `Is Testnet`         | Identifies a test network where applicable                                      |
-| `Preset ID`          | Associates a preset-created network with its PlayTradeX preset where applicable |
+  ------------------------------------------------------------------------------
+  Setting                Purpose
+  ---------------------- -------------------------------------------------------
+  `ID`                   Developer-facing unique network identifier
+
+  `Network Name`         Human-readable network name
+
+  `RPC URLs`             One or more RPC endpoints
+
+  `Chain ID`             EVM chain ID
+
+  `Symbol`               Native currency symbol
+
+  `Block Explorer URL`   Explorer base URL
+
+  `Is Testnet`           Identifies a test network where applicable
+
+  `Preset ID`            Associates a preset-created network with its PlayTradeX
+                         preset where applicable
+  ------------------------------------------------------------------------------
 
 A **network ID** is intended for code.
 
@@ -329,7 +349,7 @@ Block Explorer URL: https://testnet.bscscan.com
 
 A network can contain multiple RPC URLs.
 
-In `0.8.0-alpha`, these endpoints are actively used by the native RPC
+In `0.9.0-alpha`, these endpoints are actively used by the native RPC
 reliability layer rather than serving only as configuration
 alternatives.
 
@@ -346,7 +366,7 @@ validation work.
 Use reliable HTTPS endpoints appropriate for the network being
 configured.
 
-> **Load balancing + failover:** `0.8.0-alpha` samples eligible
+> **Load balancing + failover:** `0.9.0-alpha` samples eligible
 > endpoints, learns successful operation latency, and prefers the
 > lowest-latency healthy endpoint while preserving automatic failover
 > when an endpoint encounters an eligible failure.
@@ -355,15 +375,15 @@ configured.
 
 # 4. Built-in Testnet Presets
 
-`0.8.0-alpha` retains the package-owned EVM testnet presets introduced
+`0.9.0-alpha` retains the package-owned EVM testnet presets introduced
 in earlier Alpha releases.
 
 In the **Networks** section, PlayTradeX provides:
 
-- **Add Testnet**
-- **Add All Testnets**
-- **Remove Testnets**
-- **Generate Class**
+-   **Add Testnet**
+-   **Add All Testnets**
+-   **Remove Testnets**
+-   **Generate Class**
 
 ### Add Testnet
 
@@ -384,30 +404,30 @@ configurations intact.
 
 The initial catalog includes:
 
-- Ethereum Sepolia
-- Binance Smart Chain Testnet
-- opBNB Testnet
-- Polygon Amoy
-- Arbitrum Sepolia
-- Avalanche Fuji C-Chain
-- Linea Sepolia
-- ZKsync Era Sepolia
-- Gnosis Chiado
+-   Ethereum Sepolia
+-   Binance Smart Chain Testnet
+-   opBNB Testnet
+-   Polygon Amoy
+-   Arbitrum Sepolia
+-   Avalanche Fuji C-Chain
+-   Linea Sepolia
+-   ZKsync Era Sepolia
+-   Gnosis Chiado
 
 Preset data includes:
 
-- Network ID
-- Network name
-- Ecosystem
-- Chain ID
-- Native currency symbol
-- RPC endpoint(s)
-- Block explorer URL
-- Testnet classification
+-   Network ID
+-   Network name
+-   Ecosystem
+-   Chain ID
+-   Native currency symbol
+-   RPC endpoint(s)
+-   Block explorer URL
+-   Testnet classification
 
 > Public RPC endpoints are external infrastructure and can change
 > independently of PlayTradeX. Configure multiple valid endpoints when
-> practical so `0.8.0-alpha` can sample endpoint performance, prefer
+> practical so `0.9.0-alpha` can sample endpoint performance, prefer
 > lower-latency healthy endpoints, and fail over when an eligible
 > endpoint becomes unavailable.
 
@@ -447,20 +467,20 @@ If you rename a network ID, regenerate the class.
 Wallets are managed from the **Wallets** section of PlayTradeX Project
 Settings.
 
-`0.8.0-alpha` supports application-managed wallet configuration in
+`0.9.0-alpha` supports application-managed wallet configuration in
 addition to the native PlayTradeX identity wallet.
 
 A configured external wallet can contain:
 
-- Developer-defined wallet ID
-- Wallet address
-- Private key
+-   Developer-defined wallet ID
+-   Wallet address
+-   Private key
 
 You can either:
 
-- Add an existing wallet configuration manually, or
-- Use the PlayTradeX wallet generation workflow and add the generated
-  wallet to the settings
+-   Add an existing wallet configuration manually, or
+-   Use the PlayTradeX wallet generation workflow and add the generated
+    wallet to the settings
 
 ## Wallet IDs
 
@@ -513,7 +533,7 @@ application's startup scene.
 The lifecycle component initializes the required platform integration
 and native PlayTradeX SDK using the PlayTradeX project configuration.
 
-For `0.8.0-alpha`, **RPC URLs and Chain IDs belong to network
+For `0.9.0-alpha`, **RPC URLs and Chain IDs belong to network
 configuration**. The native SDK validates configured RPC endpoints
 against the network Chain ID and can fail over between eligible
 endpoints.
@@ -552,7 +572,7 @@ Use the `Ready` event when code should react to initialization and
 
 # Network and Wallet Execution Model
 
-`0.8.0-alpha` separates **which network to use** from **which wallet
+`0.9.0-alpha` separates **which network to use** from **which wallet
 signs a transaction**.
 
 ``` text
@@ -574,7 +594,7 @@ Blockchain Operation
 Applications are therefore no longer designed around one globally
 hardcoded chain.
 
-Within the selected network, `0.8.0-alpha` resolves a validated RPC
+Within the selected network, `0.9.0-alpha` resolves a validated RPC
 endpoint and can fail over when an eligible endpoint encounters a
 retryable failure. Different configured networks retain their own
 endpoint sets and can execute operations concurrently.
@@ -588,9 +608,9 @@ require a signing wallet.
 
 Native currency transfers and contract writes require:
 
-- A configured network
-- A wallet source
-- Transaction approval where applicable
+-   A configured network
+-   A wallet source
+-   Transaction approval where applicable
 
 Use generated network and wallet identifiers instead of embedding
 private keys, chain IDs, or RPC configuration throughout gameplay
@@ -615,7 +635,7 @@ string readable =
 Debug.Log(readable);
 ```
 
-Use the network-aware API demonstrated by the included `0.8.0-alpha`
+Use the network-aware API demonstrated by the included `0.9.0-alpha`
 sample when selecting a configured network and wallet. Native balance
 operations benefit from the SDK's validated RPC resolution and failover
 infrastructure.
@@ -699,11 +719,11 @@ string amountWei =
     PlayTradeXUnits.ToWei("0.01");
 ```
 
-In `0.8.0-alpha`, transaction execution is network-aware and can use
+In `0.9.0-alpha`, transaction execution is network-aware and can use
 either:
 
-- The PlayTradeX identity wallet, or
-- A configured external wallet
+-   The PlayTradeX identity wallet, or
+-   A configured external wallet
 
 Use the corresponding network/wallet overload demonstrated in the
 included sample.
@@ -724,11 +744,11 @@ PlayTradeX supports read-only EVM contract calls.
 
 A read:
 
-- Selects a configured network
-- Uses a human-readable function ABI/signature
-- Accepts function parameters according to the SDK API
-- Does not create a blockchain transaction
-- Does not require transaction approval
+-   Selects a configured network
+-   Uses a human-readable function ABI/signature
+-   Accepts function parameters according to the SDK API
+-   Does not create a blockchain transaction
+-   Does not require transaction approval
 
 Read operations use the centralized RPC execution infrastructure and can
 benefit from chain validation and automatic endpoint failover.
@@ -744,12 +764,12 @@ Contract writes create blockchain transactions.
 
 A write can select:
 
-- Configured network
-- PlayTradeX identity wallet or configured external wallet
-- Contract address
-- Function
-- Parameters
-- Transaction value where applicable
+-   Configured network
+-   PlayTradeX identity wallet or configured external wallet
+-   Contract address
+-   Function
+-   Parameters
+-   Transaction value where applicable
 
 Transaction-producing calls can use the PlayTradeX consent flow before
 submission.
@@ -759,36 +779,36 @@ network and retains that RPC through the approval/submission flow.
 
 ------------------------------------------------------------------------
 
-# Request Pipeline, Transaction Lifecycle, Events & RPC Reliability in `0.8.0-alpha`
+# Request Pipeline, Transaction Lifecycle, Events & RPC Reliability in `0.9.0-alpha`
 
-`0.8.0-alpha` builds on the validation, failover, and health-aware
+`0.9.0-alpha` builds on the validation, failover, and health-aware
 load-balancing foundation from earlier Alpha releases with latency-aware
 smart routing across eligible RPC endpoints.
 
 For supported RPC operations, the native SDK can:
 
-- Validate an endpoint with `eth_chainId`
-- Compare the reported chain ID with the configured network
-- Reject wrong-chain endpoints
-- Cache successful and invalid validation results
-- Track temporary validation failures separately from permanently
-  invalid endpoints
-- Apply cooldowns to temporarily unavailable endpoints
-- Track retryable operation failures through runtime RPC health state
-- Automatically re-admit endpoints after their cooldown expires
-- Sample eligible endpoints and prefer the lowest-latency healthy
-  endpoint after measurements are available
-- Reserve starting positions for concurrent in-flight requests where
-  possible
-- Use generation-safe cursor updates so late completions cannot corrupt
-  newer reservations
-- Retry another configured endpoint after eligible transport or HTTP
-  failures
-- Correct the cursor after failover when the request's reservation is
-  still authoritative
-- Keep load-balancer state independent for distinct ordered RPC pools on
-  the same chain
-- Stop appropriately on non-retryable failures
+-   Validate an endpoint with `eth_chainId`
+-   Compare the reported chain ID with the configured network
+-   Reject wrong-chain endpoints
+-   Cache successful and invalid validation results
+-   Track temporary validation failures separately from permanently
+    invalid endpoints
+-   Apply cooldowns to temporarily unavailable endpoints
+-   Track retryable operation failures through runtime RPC health state
+-   Automatically re-admit endpoints after their cooldown expires
+-   Sample eligible endpoints and prefer the lowest-latency healthy
+    endpoint after measurements are available
+-   Reserve starting positions for concurrent in-flight requests where
+    possible
+-   Use generation-safe cursor updates so late completions cannot
+    corrupt newer reservations
+-   Retry another configured endpoint after eligible transport or HTTP
+    failures
+-   Correct the cursor after failover when the request's reservation is
+    still authoritative
+-   Keep load-balancer state independent for distinct ordered RPC pools
+    on the same chain
+-   Stop appropriately on non-retryable failures
 
 Validation, runtime-health, and load-balancer state are scoped to the
 SDK lifecycle and are cleared during SDK shutdown.
@@ -797,7 +817,7 @@ Transaction metadata operations such as nonce retrieval, gas estimation,
 priority-fee retrieval, and latest base-fee retrieval continue to run
 concurrently while using the centralized RPC infrastructure.
 
-> `0.8.0-alpha` combines RPC **latency-aware routing, load balancing,
+> `0.9.0-alpha` combines RPC **latency-aware routing, load balancing,
 > validation, health tracking, and automatic failover**.
 
 ------------------------------------------------------------------------
@@ -809,13 +829,13 @@ PlayTradeX supports application-controlled transaction consent.
 Before a transaction is submitted, the application can present
 transaction information such as:
 
-- Contract
-- Function
-- Parameters
-- Value
-- Estimated gas
-- Preparation status
-- Simulation information where available
+-   Contract
+-   Function
+-   Parameters
+-   Value
+-   Estimated gas
+-   Preparation status
+-   Simulation information where available
 
 The application can then approve or deny the pending transaction.
 
@@ -846,7 +866,7 @@ See the included sample for the complete transaction-consent UI flow.
 
 # Transaction Monitoring and Mined Events
 
-`0.8.0-alpha` separates transaction **submission** from later **mined
+`0.9.0-alpha` separates transaction **submission** from later **mined
 confirmation**.
 
 `SendEth` and `Write` continue to return their normal transaction
@@ -881,12 +901,12 @@ private void OnTransactionMined(
 
 The mined event contains:
 
-- Transaction ID
-- Network ID
-- Chain ID
-- Transaction hash
-- `Confirmed` or `Reverted` status
-- Serialized blockchain receipt
+-   Transaction ID
+-   Network ID
+-   Chain ID
+-   Transaction hash
+-   `Confirmed` or `Reverted` status
+-   Serialized blockchain receipt
 
 Only mined terminal outcomes are exposed through this event.
 Preparation, consent, signing, and submission lifecycle states remain
@@ -933,9 +953,9 @@ Android `content://` document URIs are supported.
 
 Never log:
 
-- Wallet passwords
-- Private keys
-- Exported wallet contents
+-   Wallet passwords
+-   Private keys
+-   Exported wallet contents
 
 ------------------------------------------------------------------------
 
@@ -987,14 +1007,14 @@ the native SDK.
 
 The Android integration provides:
 
-- Android Keystore-backed secure storage
-- Android document/content URI access
-- Wallet backup and restore through the system document picker
-- CA certificate setup
-- Native PlayTradeX library loading
-- arm64-v8a native support
-- Stripped Android Release native binaries
-- Production native logging disabled for Release builds
+-   Android Keystore-backed secure storage
+-   Android document/content URI access
+-   Wallet backup and restore through the system document picker
+-   CA certificate setup
+-   Native PlayTradeX library loading
+-   arm64-v8a native support
+-   Stripped Android Release native binaries
+-   Production native logging disabled for Release builds
 
 Current Android target:
 
@@ -1006,7 +1026,7 @@ API Level 26+
 Broad storage permissions are not required for the Storage Access
 Framework wallet workflow.
 
-For `0.8.0-alpha`, unnecessary debug/symbol information is stripped from
+For `0.9.0-alpha`, unnecessary debug/symbol information is stripped from
 the distributed Android Release library, reducing `libPlayTradeXSDK.so`
 from approximately **44 MB to 10 MB**.
 
@@ -1014,7 +1034,7 @@ from approximately **44 MB to 10 MB**.
 
 # PlayTradeX Updater
 
-`0.8.0-alpha` includes PlayTradeX package update tooling.
+`0.9.0-alpha` includes PlayTradeX package update tooling.
 
 The updater provides information about the installed package and
 available PlayTradeX releases.
@@ -1022,7 +1042,7 @@ available PlayTradeX releases.
 For Git installations, install tagged releases whenever possible:
 
 ``` text
-https://github.com/ektishaf/playtradex-sdk-unity.git#v0.8.0-alpha
+https://github.com/ektishaf/playtradex-sdk-unity.git#v0.9.0-alpha
 ```
 
 A tagged installation gives the project a reproducible SDK revision.
@@ -1039,11 +1059,11 @@ Unpinned
 
 The PlayTradeX Editor tooling includes package information such as:
 
-- Installed SDK version
-- Release channel
-- Unity compatibility
-- Installation source
-- Installed Git revision where available
+-   Installed SDK version
+-   Release channel
+-   Unity compatibility
+-   Installation source
+-   Installed Git revision where available
 
 This information is useful when reporting integration issues.
 
@@ -1056,17 +1076,17 @@ Unity Package Manager.
 
 The sample demonstrates:
 
-- SDK initialization
-- Network selection
-- Wallet selection
-- Native balance retrieval
-- Native currency transfers
-- Contract reads
-- Contract writes
-- Transaction consent
-- Wallet export
-- Wallet import
-- Response and error handling
+-   SDK initialization
+-   Network selection
+-   Wallet selection
+-   Native balance retrieval
+-   Native currency transfers
+-   Contract reads
+-   Contract writes
+-   Transaction consent
+-   Wallet export
+-   Wallet import
+-   Response and error handling
 
 The sample scene is:
 
@@ -1118,19 +1138,19 @@ gameplay code.
 
 Applications integrating PlayTradeX should follow these rules:
 
-- Never log private keys.
-- Never log wallet passwords.
-- Never commit real private keys to source control.
-- Never store private keys in `PlayerPrefs`.
-- Do not expose external-wallet private keys through gameplay/UI code.
-- Never use `float` or `double` for currency values when exact
-  blockchain precision is required.
-- Verify transaction information before approval.
-- Use HTTPS RPC endpoints.
-- Do not disable TLS certificate verification.
-- Keep PlayTradeX updated as fixes are released.
-- Use test networks and test assets while developing and validating an
-  integration.
+-   Never log private keys.
+-   Never log wallet passwords.
+-   Never commit real private keys to source control.
+-   Never store private keys in `PlayerPrefs`.
+-   Do not expose external-wallet private keys through gameplay/UI code.
+-   Never use `float` or `double` for currency values when exact
+    blockchain precision is required.
+-   Verify transaction information before approval.
+-   Use HTTPS RPC endpoints.
+-   Do not disable TLS certificate verification.
+-   Keep PlayTradeX updated as fixes are released.
+-   Use test networks and test assets while developing and validating an
+    integration.
 
 > External wallets configured in Unity Project Settings are
 > application/developer-managed credentials. Developers are responsible
@@ -1139,12 +1159,12 @@ Applications integrating PlayTradeX should follow these rules:
 
 ------------------------------------------------------------------------
 
-# Migrating to `0.8.0-alpha`
+# Migrating to `0.9.0-alpha`
 
 ## From `0.4.0-alpha`
 
 The public Unity network/wallet API used by `0.4.0-alpha` remains
-compatible with `0.8.0-alpha`.
+compatible with `0.9.0-alpha`.
 
 The major change is inside the native RPC infrastructure. Existing
 multi-RPC network configurations now gain latency-aware smart routing in
@@ -1153,7 +1173,7 @@ addition to the validation and automatic failover behavior introduced in
 
 When upgrading:
 
-1.  Update the package/tag to `v0.8.0-alpha`.
+1.  Update the package/tag to `v0.9.0-alpha`.
 2.  Keep the existing PlayTradeX Project Settings network and wallet
     configuration.
 3.  Verify that each configured network has the correct Chain ID.
@@ -1198,7 +1218,7 @@ Latency-aware validated RPC routing + failover
 
 # Alpha Notice
 
-PlayTradeX `0.8.0-alpha` is a prerelease intended for development,
+PlayTradeX `0.9.0-alpha` is a prerelease intended for development,
 integration testing, and developer feedback.
 
 APIs, configuration structures, behavior, platform support, and package
@@ -1212,7 +1232,7 @@ significant value.
 
 # Roadmap to PlayTradeX `1.0.0`
 
-`0.8.0-alpha` builds on multi-network execution with latency-aware smart
+`0.9.0-alpha` builds on multi-network execution with latency-aware smart
 RPC routing while preserving chain validation, automatic failover,
 runtime health tracking, validation caching, concurrent reservation
 protection, and transaction RPC consistency.
@@ -1222,17 +1242,17 @@ further across engines and platforms.
 
 Planned areas include:
 
-- **Unreal Engine support** — native PlayTradeX integration with an
-  included Unreal sample.
-- **Continued Unity support** — sample, tooling, API, and integration
-  improvements.
-- **macOS support**.
-- **iOS support**.
-- **Continued network and RPC reliability improvements**, including
-  continued load-balancing and health-management improvements.
-- **Continued wallet lifecycle improvements**.
-- **Expanded SDK tooling and documentation**.
-- **Production-readiness work** across supported platforms.
+-   **Unreal Engine support** --- native PlayTradeX integration with an
+    included Unreal sample.
+-   **Continued Unity support** --- sample, tooling, API, and
+    integration improvements.
+-   **macOS support**.
+-   **iOS support**.
+-   **Continued network and RPC reliability improvements**, including
+    continued load-balancing and health-management improvements.
+-   **Continued wallet lifecycle improvements**.
+-   **Expanded SDK tooling and documentation**.
+-   **Production-readiness work** across supported platforms.
 
 > Roadmap items are planned targets and may change as the SDK approaches
 > the stable release.
@@ -1259,25 +1279,25 @@ PlayTradeX is currently in Alpha.
 Developer feedback from real Unity integrations is valuable for
 improving:
 
-- API design
-- Network configuration
-- Wallet workflows
-- Platform support
-- Editor tooling
-- Documentation
-- Samples
-- SDK stability
+-   API design
+-   Network configuration
+-   Wallet workflows
+-   Platform support
+-   Editor tooling
+-   Documentation
+-   Samples
+-   SDK stability
 
 When reporting an issue, include:
 
-- PlayTradeX package version
-- Unity version
-- Target platform
-- Architecture
-- Network being used
-- Whether the PlayTradeX identity wallet or an external wallet is being
-  used, when relevant
-- The smallest reproducible example possible
+-   PlayTradeX package version
+-   Unity version
+-   Target platform
+-   Architecture
+-   Network being used
+-   Whether the PlayTradeX identity wallet or an external wallet is
+    being used, when relevant
+-   The smallest reproducible example possible
 
 Never include private keys, wallet passwords, seed phrases, or other
 secrets in an issue report.
@@ -1290,6 +1310,6 @@ See `LICENSE.md` for licensing information.
 
 ------------------------------------------------------------------------
 
-**PlayTradeX — native blockchain infrastructure for game developers.**
+**PlayTradeX --- native blockchain infrastructure for game developers.**
 
 Copyright © 2026 PlayTradeX.
