@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using PlayTradeX;
-using PlayTradeX.UI;
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,10 +18,6 @@ public class PlayTradeXTestUsage : MonoBehaviour
 
     [SerializeField]
     private PlayTradeXUnity playtradexUnity;
-
-    [SerializeField]
-    private PlayTradeXActivityLog activityLog;
-
 
     // ============================================================
     // SDK Status UI
@@ -71,6 +67,8 @@ public class PlayTradeXTestUsage : MonoBehaviour
     private NetworkConfigSettings _selectedNetwork;
 
     private WalletConfigSettings _selectedWallet;
+
+    private string _ticket;
 
 
     // ============================================================
@@ -122,6 +120,8 @@ public class PlayTradeXTestUsage : MonoBehaviour
         _selectedWallet != null
             ? _selectedWallet.Address
             : string.Empty;
+
+    public string Ticket => _ticket != null ? _ticket : string.Empty;
 
 
     // ============================================================
@@ -214,7 +214,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
 
         if (settings == null)
         {
-            activityLog?.Fail(
+            Debug.LogError(
                 "[PlayTradeX] Project Settings could not be loaded.");
 
             return;
@@ -309,7 +309,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
                 null;
 
 
-            activityLog?.Fail(
+            Debug.LogError(
                 "[PlayTradeX] No networks are configured in Project Settings.");
         }
 
@@ -394,7 +394,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
                 null;
 
 
-            activityLog?.Fail(
+            Debug.LogError(
                 "[PlayTradeX] No wallets are configured in Project Settings.");
         }
 
@@ -446,7 +446,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
             _networks[index];
 
 
-        activityLog?.Success(
+        Debug.Log(
             $"[PlayTradeX] Demo network selected: " +
             $"{_selectedNetwork.Id}");
     }
@@ -469,7 +469,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
             _wallets[index];
 
 
-        activityLog?.Success(
+        Debug.Log(
             $"[PlayTradeX] Demo wallet selected: " +
             $"{_selectedWallet.Id}");
     }
@@ -479,13 +479,9 @@ public class PlayTradeXTestUsage : MonoBehaviour
     // SDK State
     // ============================================================
 
-    private void PlayTradeXUnity_Ready(
-        string address)
+    private async void PlayTradeXUnity_Ready(
+        string address, string ticket)
     {
-        activityLog?.Success(
-            "[PlayTradeX] PlayTradeX SDK is ready.");
-
-
         if (sdkConnectionIndicator != null)
         {
             sdkConnectionIndicator.color =
@@ -505,26 +501,37 @@ public class PlayTradeXTestUsage : MonoBehaviour
 
 
         RefreshSelectionUI();
+
+        string challengeMessage = "ektishaf_ahwaz_you_do_not_know";
+        SignChallengeResult result =
+            await playtradexUnity.SignChallengeAsync(challengeMessage);
+
+        if (!result.IsSigned)
+        {
+            Debug.LogError("Not signed: " + result.Error);
+            // Display result.Error through your normal UI.
+            return;
+        }
+        Debug.Log(result.SignatureBase64);
+        // Send result.SignatureBase64 and challengeId to our backend.
+        // Do not trim or otherwise modify challengeMessage.
     }
 
 
     private void PlayTradeXUnity_NotReady()
     {
-        activityLog?.Fail(
-            "[PlayTradeX] PlayTradeX SDK is not ready.");
-
-
+        Color color = new Color(0.4f, 0.4f, 0.4f);
         if (sdkConnectionIndicator != null)
         {
             sdkConnectionIndicator.color =
-                Color.red;
+                color;
         }
 
 
         if (sdkConnectionText != null)
         {
             sdkConnectionText.color =
-                Color.red;
+                color;
 
 
             sdkConnectionText.text =
@@ -555,7 +562,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
     {
         if (transactionEvent == null)
         {
-            activityLog?.Fail(
+            Debug.LogError(
                 "[PlayTradeX] Received null transaction mined event.");
 
             return;
@@ -575,12 +582,12 @@ public class PlayTradeXTestUsage : MonoBehaviour
         if (transactionEvent.Status ==
             TransactionEventStatus.Confirmed)
         {
-            activityLog?.Success(
+            Debug.Log(
                 message);
         }
         else
         {
-            activityLog?.Fail(
+            Debug.LogError(
                 message);
         }
     }
@@ -647,7 +654,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
 
             if (response.Success)
             {
-                activityLog?.Success(
+                Debug.Log(
                     $"[PlayTradeX] {SelectedWalletId}: " +
                     $"{response.Balance} " +
                     $"{GetSelectedNetworkSymbol()}");
@@ -754,7 +761,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
 
             if (response.Success)
             {
-                activityLog?.Success(
+                Debug.Log(
                     "[PlayTradeX] Contract read: " +
                     PlayTradeXUnits.FromWei(
                         response.Data));
@@ -855,7 +862,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
             if (string.IsNullOrEmpty(
                     outputPath))
             {
-                activityLog?.Fail(
+                Debug.LogError(
                     "[PlayTradeX] Wallet export cancelled.");
 
                 return;
@@ -876,7 +883,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
 
             if (response.Success)
             {
-                activityLog?.Success(
+                Debug.Log(
                     "[PlayTradeX] Wallet exported successfully.");
             }
             else
@@ -916,7 +923,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
             if (string.IsNullOrEmpty(
                     inputPath))
             {
-                activityLog?.Fail(
+                Debug.LogError(
                     "[PlayTradeX] Wallet import cancelled.");
 
                 return;
@@ -937,7 +944,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
 
             if (response.Success)
             {
-                activityLog?.Success(
+                Debug.Log(
                     "[PlayTradeX] Wallet imported: " +
                     ShortenAddress(
                         response.WalletAddress));
@@ -957,17 +964,6 @@ public class PlayTradeXTestUsage : MonoBehaviour
         }
     }
 
-
-    // ============================================================
-    // Activity Log
-    // ============================================================
-
-    public void ClearActivityLogs()
-    {
-        activityLog?.Clear();
-    }
-
-
     // ============================================================
     // Validation
     // ============================================================
@@ -986,7 +982,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
 
         if (!playtradexUnity.IsReady)
         {
-            activityLog?.Fail(
+            Debug.LogError(
                 "[PlayTradeX] SDK is not ready.");
 
             return false;
@@ -997,7 +993,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
             string.IsNullOrWhiteSpace(
                 SelectedNetworkId))
         {
-            activityLog?.Fail(
+            Debug.LogError(
                 "[PlayTradeX] Select a network.");
 
             return false;
@@ -1009,7 +1005,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
              string.IsNullOrWhiteSpace(
                  SelectedWalletId)))
         {
-            activityLog?.Fail(
+            Debug.LogError(
                 "[PlayTradeX] Select a wallet.");
 
             return false;
@@ -1030,7 +1026,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
         }
 
 
-        activityLog?.Fail(
+        Debug.LogError(
             "[PlayTradeX] The selected wallet does not contain " +
             "a private key.");
 
@@ -1048,7 +1044,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
         }
 
 
-        activityLog?.Fail(
+        Debug.LogError(
             "[PlayTradeX] Beneficiary wallet address is not configured.");
 
 
@@ -1072,7 +1068,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
 
         if (response.Success)
         {
-            activityLog?.Success(
+            Debug.Log(
                 $"[PlayTradeX] {operation} successful. " +
                 $"TxHash: {response.TransactionHash}");
         }
@@ -1096,7 +1092,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
                 : error;
 
 
-        activityLog?.Fail(
+        Debug.LogError(
             $"[PlayTradeX] {operation} failed: {message}");
     }
 
@@ -1109,7 +1105,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
             exception);
 
 
-        activityLog?.Fail(
+        Debug.LogError(
             $"[PlayTradeX] {operation} exception: " +
             exception.Message);
     }
@@ -1202,7 +1198,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
     if (string.IsNullOrWhiteSpace(
             SelectedWalletAddress))
     {
-        activityLog?.Fail(
+            Debug.LogError(
             "[PlayTradeX] No wallet is selected.");
 
         return;
@@ -1213,7 +1209,7 @@ public class PlayTradeXTestUsage : MonoBehaviour
         SelectedWalletAddress;
 
 
-    activityLog?.Success(
+        Debug.Log(
         $"[PlayTradeX] Wallet address copied: " +
         $"{ShortenAddress(SelectedWalletAddress)}");
 }

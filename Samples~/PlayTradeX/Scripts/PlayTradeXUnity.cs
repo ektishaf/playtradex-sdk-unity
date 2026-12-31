@@ -2,7 +2,6 @@
 using System.Threading.Tasks;
 
 using PlayTradeX;
-using PlayTradeX.UI;
 
 using UnityEngine;
 
@@ -41,6 +40,7 @@ public sealed class PlayTradeXUnity : MonoBehaviour
     private PreparedTransaction _pendingTransaction;
 
     private string _walletAddress = string.Empty;
+    private string _ticket = string.Empty;
 
 
     // ============================================================
@@ -73,6 +73,12 @@ public sealed class PlayTradeXUnity : MonoBehaviour
     /// </summary>
     public string WalletAddress => _walletAddress;
 
+    /// <summary>
+    /// Gets the valid ticket reported when
+    /// the SDK becomes ready.
+    /// </summary>
+    public string Ticket => _ticket;
+
 
     /// <summary>
     /// Gets the transaction currently awaiting application consent.
@@ -88,7 +94,7 @@ public sealed class PlayTradeXUnity : MonoBehaviour
     /// <summary>
     /// Raised when PlayTradeX becomes initialized and ready.
     /// </summary>
-    public event Action<string> Ready;
+    public event Action<string, string> Ready;
 
 
     /// <summary>
@@ -155,10 +161,12 @@ public sealed class PlayTradeXUnity : MonoBehaviour
     // ============================================================
 
     private void OnLifecycleReady(
-        string walletAddress)
+        string walletAddress, string ticket)
     {
         _walletAddress =
             walletAddress ?? string.Empty;
+
+        _ticket = ticket ?? string.Empty;
 
         bool wasReady =
             _isReady;
@@ -166,17 +174,13 @@ public sealed class PlayTradeXUnity : MonoBehaviour
         _isReady =
             true;
 
-        Debug.Log(
-            "[PlayTradeX Unity] PlayTradeX SDK is ready.\n" +
-            $"Wallet Address: {_walletAddress}");
-
         /*
          * LifecycleReady contains the identity wallet address, so it
          * remains the authoritative ready notification exposed by this
          * component.
          */
         Ready?.Invoke(
-            _walletAddress);
+            _walletAddress, _ticket);
 
         if (!wasReady)
         {
@@ -219,10 +223,9 @@ public sealed class PlayTradeXUnity : MonoBehaviour
         _walletAddress =
             string.Empty;
 
-        HideTransactionPopup();
+        _ticket = string.Empty;
 
-        Debug.Log(
-            "[PlayTradeX Unity] PlayTradeX SDK is not ready.");
+        HideTransactionPopup();
 
         NotReady?.Invoke();
     }
@@ -1316,5 +1319,19 @@ public sealed class PlayTradeXUnity : MonoBehaviour
             $"Error Code: {response.ErrorCode}\n" +
             $"Message: {response.ErrorMessage}\n" +
             $"Body: {response.Body}");
+    }
+
+    public Task<SignChallengeResult> SignChallengeAsync(
+        string message)
+    {
+        if (!IsReady)
+        {
+            return Task.FromResult(
+                new SignChallengeResult(
+                    false, string.Empty,
+                    "PlayTradeX is not ready."));
+        }
+
+        return PlayTradeXSdk.SignChallengeAsync(message);
     }
 }

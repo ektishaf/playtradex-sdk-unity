@@ -6,153 +6,135 @@ import android.net.Uri;
 import android.os.Bundle;
 
 public final class PlayTradeXFilePickerActivity
-        extends Activity
-{
-    private static final int REQUEST_DOCUMENT = 1001;
+extends Activity {
+  private static final int REQUEST_DOCUMENT = 1001;
 
-    private static final String EXTRA_ACTION =
-            "playtradex.action";
+  private static final String EXTRA_ACTION =
+    "playtradex.action";
 
-    private static PlayTradeXFilePicker.Callback callback;
+  private static PlayTradeXFilePicker.Callback callback;
 
+  public static void start(
+    Activity activity,
+    String action,
+    PlayTradeXFilePicker.Callback resultCallback) {
+    callback = resultCallback;
 
-    public static void start(
-            Activity activity,
-            String action,
-            PlayTradeXFilePicker.Callback resultCallback)
-    {
-        callback = resultCallback;
+    Intent intent =
+      new Intent(
+        activity,
+        PlayTradeXFilePickerActivity.class);
 
-        Intent intent =
-                new Intent(
-                        activity,
-                        PlayTradeXFilePickerActivity.class);
+    intent.putExtra(
+      EXTRA_ACTION,
+      action);
 
-        intent.putExtra(
-                EXTRA_ACTION,
-                action);
+    activity.startActivity(intent);
+  }
 
-        activity.startActivity(intent);
+  @Override
+  protected void onCreate(
+    Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+
+    if (savedInstanceState != null) {
+      return;
     }
 
+    String action =
+      getIntent().getStringExtra(
+        EXTRA_ACTION);
 
-    @Override
-    protected void onCreate(
-            Bundle savedInstanceState)
-    {
-        super.onCreate(savedInstanceState);
+    Intent picker;
 
-        String action =
-                getIntent().getStringExtra(
-                        EXTRA_ACTION);
+    if ("export".equals(action)) {
+      picker =
+        new Intent(
+          Intent.ACTION_CREATE_DOCUMENT);
 
-        Intent picker;
+      picker.addCategory(
+        Intent.CATEGORY_OPENABLE);
 
-        if ("export".equals(action))
-        {
-            picker =
-                    new Intent(
-                            Intent.ACTION_CREATE_DOCUMENT);
-	    
-            picker.addCategory(
-                    Intent.CATEGORY_OPENABLE);
+      picker.setType(
+        "application/octet-stream");
 
-            picker.setType(
-                    "application/octet-stream");
+      picker.putExtra(
+        Intent.EXTRA_TITLE,
+        "playtradex-wallet.ptx");
 
-            picker.putExtra(
-                    Intent.EXTRA_TITLE,
-                    "playtradex-wallet.ptx");
-
-picker.addFlags(
+      picker.addFlags(
         Intent.FLAG_GRANT_WRITE_URI_PERMISSION |
         Intent.FLAG_GRANT_READ_URI_PERMISSION |
         Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
-        }
-        else
-        {
-            picker =
-                    new Intent(
-                            Intent.ACTION_OPEN_DOCUMENT);
+    } else {
+      picker =
+        new Intent(
+          Intent.ACTION_OPEN_DOCUMENT);
 
+      picker.addCategory(
+        Intent.CATEGORY_OPENABLE);
 
-            picker.addCategory(
-                    Intent.CATEGORY_OPENABLE);
+      picker.setType("*/*");
 
-            picker.setType("*/*");
-
-picker.addFlags(
+      picker.addFlags(
         Intent.FLAG_GRANT_READ_URI_PERMISSION |
         Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
-        }
-
-        startActivityForResult(
-                picker,
-                REQUEST_DOCUMENT);
     }
 
+    startActivityForResult(
+      picker,
+      REQUEST_DOCUMENT);
+  }
 
-    @Override
-    protected void onActivityResult(
-            int requestCode,
-            int resultCode,
-            Intent data)
-    {
-        super.onActivityResult(
-                requestCode,
-                resultCode,
-                data);
+  @Override
+  protected void onActivityResult(
+    int requestCode,
+    int resultCode,
+    Intent data) {
+    super.onActivityResult(
+      requestCode,
+      resultCode,
+      data);
 
-        String uriString = "";
+    String uriString = "";
 
-        if (requestCode == REQUEST_DOCUMENT &&
-            resultCode == RESULT_OK &&
-            data != null &&
-            data.getData() != null)
-        {
-            Uri uri =
+    if (requestCode == REQUEST_DOCUMENT &&
+      resultCode == RESULT_OK &&
+      data != null &&
+      data.getData() != null) {
+      Uri uri =
         data.getData();
 
-int flags =
+      int flags =
         data.getFlags() &
         (Intent.FLAG_GRANT_READ_URI_PERMISSION |
-         Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+          Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
 
-try
-{
-    getContentResolver()
-            .takePersistableUriPermission(
-                    uri,
-                    flags);
-}
-catch (SecurityException ignored)
-{
-    // Some document providers do not support
-    // persistable URI permissions.
-}
+      try {
+        getContentResolver()
+          .takePersistableUriPermission(
+            uri,
+            flags);
+      } catch (SecurityException ignored) {}
 
-uriString =
+      uriString =
         uri.toString();
-        }
-
-        if (callback != null)
-        {
-            callback.onResult(uriString);
-            callback = null;
-        }
-
-        finish();
     }
 
-
-    @Override
-    protected void onDestroy()
-    {
-        super.onDestroy();
-
-        if (isFinishing())
-        {
-            callback = null;
-        }
+    if (callback != null) {
+      callback.onResult(uriString);
+      callback = null;
     }
+
+    finish();
+  }
+
+  @Override
+  protected void onDestroy() {
+    super.onDestroy();
+
+    if (isFinishing()) {
+      callback = null;
+    }
+  }
 }

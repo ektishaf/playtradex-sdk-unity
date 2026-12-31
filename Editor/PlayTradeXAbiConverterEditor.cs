@@ -22,7 +22,7 @@ public class PlayTradeXAbiConverterEditor : PlayTradeXEditorWindow
 
     private const float MinAbiHeight = 300f;
 
-    [MenuItem("PlayTradeX/ABI Converter", false, 1)]
+    [MenuItem("PlayTradeX/ABI Converter", false, 10)]
     public static void ShowWindow()
     {
         PlayTradeXAbiConverterEditor window =

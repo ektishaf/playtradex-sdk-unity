@@ -37,7 +37,7 @@ public class PlayTradeXAboutEditor : PlayTradeXEditorWindow
     // Menu
     // ============================================================
 
-    [MenuItem("PlayTradeX/About", false, 4)]
+    [MenuItem("PlayTradeX/About", false, 50)]
     public static void ShowWindow()
     {
         PlayTradeXAboutEditor window =

@@ -88,6 +88,7 @@ namespace PlayTradeX
             internal int initialized;
             internal IntPtr error;
             internal IntPtr walletAddress;
+            internal IntPtr ticket;
         }
 
 
@@ -292,6 +293,14 @@ namespace PlayTradeX
             internal IntPtr preparationError;
         }
 
+        [StructLayout(LayoutKind.Sequential)]
+        internal struct SignChallengeResult
+        {
+            internal int isSigned;
+            internal IntPtr signatureBase64;
+            internal IntPtr error;
+        }
+
 
         // ========================================================
         // Native Callback Types
@@ -395,6 +404,12 @@ namespace PlayTradeX
         internal delegate void LogCallback(
             IntPtr message,
             int type,
+            IntPtr userData);
+
+
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        internal delegate void SignChallengeCallback(
+            SignChallengeResult result,
             IntPtr userData);
     }
 }

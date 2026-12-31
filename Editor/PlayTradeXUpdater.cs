@@ -114,7 +114,7 @@ namespace PlayTradeX.Editor
         // Menu
         // ========================================================
 
-        [MenuItem(MenuPath)]
+        [MenuItem(MenuPath, false, 40)]
         private static void OpenWindow()
         {
             PlayTradeXUpdater window =

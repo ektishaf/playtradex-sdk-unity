@@ -53,7 +53,7 @@ namespace PlayTradeX
         /// The supplied address is the SDK-managed identity wallet
         /// address.
         /// </remarks>
-        public static event Action<string> Ready;
+        public static event Action<string, string> Ready;
 
 
         // ========================================================
@@ -351,7 +351,6 @@ namespace PlayTradeX
                     return;
                 }
 
-
                 Debug.Log(
                     "[PlayTradeX Unity] SDK initialized successfully.\n" +
                     $"Networks: {networks.Length}\n" +
@@ -359,7 +358,7 @@ namespace PlayTradeX
 
 
                 Ready?.Invoke(
-                    result.WalletAddress);
+                    result.WalletAddress, result.Ticket);
             }
             catch (Exception exception)
             {

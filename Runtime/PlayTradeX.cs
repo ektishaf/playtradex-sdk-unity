@@ -98,6 +98,9 @@ namespace PlayTradeX
         private static readonly CPlayTradeXNative.WalletImportCallback
             NativeWalletImportCallback = OnNativeWalletImport;
 
+        private static readonly CPlayTradeXNative.SignChallengeCallback
+            NativeSignChallengeCallback = OnNativeSignChallenge;
+
         // ========================================================
         // Transaction Event State
         // ========================================================
@@ -742,7 +745,10 @@ namespace PlayTradeX
                             nativeResult.error),
 
                         CPlayTradeXNative.GetString(
-                            nativeResult.walletAddress));
+                            nativeResult.walletAddress),
+                        
+                        CPlayTradeXNative.GetString(
+                            nativeResult.ticket));
 
 
                 RunOnUnityThread(() =>
@@ -2109,6 +2115,131 @@ namespace PlayTradeX
                 FreeRequestContext(
                     userData);
             }
+        }
+
+        // ========================================================
+        // Sign Challenge
+        // ========================================================
+        public static Task<SignChallengeResult> SignChallengeAsync(
+            string message)
+        {
+            CaptureUnityContext();
+
+            if (string.IsNullOrEmpty(message) ||
+                message.IndexOf('\0') >= 0 ||
+                System.Text.Encoding.UTF8.GetByteCount(message) > 4096)
+            {
+                return Task.FromResult(
+                    new SignChallengeResult(
+                        false, string.Empty,
+                        "Challenge message is invalid."));
+            }
+
+            if (_unitySynchronizationContext == null)
+            {
+                return Task.FromResult(
+                    new SignChallengeResult(
+                        false, string.Empty,
+                        "Initialize PlayTradeX on Unity's main thread first."));
+            }
+
+            var completion =
+                new TaskCompletionSource<SignChallengeResult>(
+                    TaskCreationOptions.RunContinuationsAsynchronously);
+
+            try
+            {
+                RunOnUnityThread(() =>
+                {
+                    var result = new SignChallengeResult(
+                        false, string.Empty,
+                        "Cannot sign the challenge.");
+
+                    IntPtr userData = IntPtr.Zero;
+
+                    try
+                    {
+                        userData = CreateRequestContext<SignChallengeResult>(
+                            response => result = response);
+
+                        // The C wrapper invokes its callback before returning.
+                        CPlayTradeXNative.CPlayTradeX_SignChallenge(
+                            message,
+                            NativeSignChallengeCallback,
+                            userData);
+                    }
+                    catch
+                    {
+                        result = new SignChallengeResult(
+                            false, string.Empty,
+                            "Challenge signing is unavailable. Check the native plugin.");
+                    }
+                    finally
+                    {
+                        // This caller owns cleanup because the native call
+                        // and its callback are synchronous.
+                        if (userData != IntPtr.Zero)
+                        {
+                            FreeRequestContext(userData);
+                        }
+                    }
+
+                    completion.TrySetResult(result);
+                });
+            }
+            catch
+            {
+                completion.TrySetResult(
+                    new SignChallengeResult(
+                        false, string.Empty,
+                        "Challenge signing could not be scheduled."));
+            }
+
+            return completion.Task;
+        }
+
+        [MonoPInvokeCallback(
+            typeof(CPlayTradeXNative.SignChallengeCallback))]
+        private static void OnNativeSignChallenge(
+            CPlayTradeXNative.SignChallengeResult nativeResult,
+            IntPtr userData)
+        {
+            try
+            {
+                RequestContext<SignChallengeResult> context =
+                    GetRequestContext<SignChallengeResult>(userData);
+
+                if (context == null)
+                {
+                    return;
+                }
+
+                // Copy native strings while their memory is valid.
+                // Base64 signatures and our error messages are ASCII.
+                string signature = CPlayTradeXNative.GetString(
+                    nativeResult.signatureBase64);
+
+                string error = CPlayTradeXNative.GetString(
+                    nativeResult.error);
+
+                bool isSigned =
+                    nativeResult.isSigned != 0 &&
+                    signature.Length == 88;
+
+                context.Callback?.Invoke(
+                    new SignChallengeResult(
+                        isSigned,
+                        signature,
+                        error));
+            }
+            catch
+            {
+                // Preserve the caller's default failure result.
+                // Never let a managed exception cross the native boundary.
+            }
+
+            // Do not free userData here.
+            // SignChallengeAsync frees it after the C call returns.
         }
 
 

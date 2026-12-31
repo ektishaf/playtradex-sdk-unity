@@ -2,6 +2,30 @@ using System;
 
 namespace PlayTradeX
 {
+    public sealed class SignChallengeResult
+    {
+        public bool IsSigned { get; }
+        public string SignatureBase64 { get; }
+        public string Error { get; }
+
+        public SignChallengeResult(
+            bool isSigned,
+            string signatureBase64,
+            string error)
+        {
+            IsSigned = isSigned;
+            SignatureBase64 = isSigned
+                ? signatureBase64 ?? string.Empty
+                : string.Empty;
+
+            Error = isSigned
+                ? string.Empty
+                : string.IsNullOrEmpty(error)
+                    ? "Cannot sign the challenge."
+                    : error;
+        }
+    }
+
     // ============================================================
     // Network Configuration
     // ============================================================
@@ -91,14 +115,21 @@ namespace PlayTradeX
         /// </remarks>
         public string WalletAddress { get; }
 
+        /// <summary>
+        /// Gets the valid session ticket.
+        /// </summary>
+        public string Ticket { get; }
+
         internal InitializeResult(
             bool initialized,
             string error,
-            string walletAddress)
+            string walletAddress,
+            string ticket)
         {
             Initialized = initialized;
             Error = error ?? string.Empty;
             WalletAddress = walletAddress ?? string.Empty;
+            Ticket = ticket ?? string.Empty;
         }
     }
 

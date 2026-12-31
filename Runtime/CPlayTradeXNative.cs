@@ -374,6 +374,15 @@ namespace PlayTradeX
             LogCallback callback,
             IntPtr userData);
 
+        [DllImport(
+            LibraryName,
+            CallingConvention = CallingConvention.Cdecl,
+            ExactSpelling = true)]
+        internal static extern void CPlayTradeX_SignChallenge(
+            [MarshalAs(UnmanagedType.LPUTF8Str)] string message,
+            SignChallengeCallback callback,
+            IntPtr userData);
+
 
         // ========================================================
         // Marshalling Helpers
