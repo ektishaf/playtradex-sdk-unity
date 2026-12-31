@@ -6,11 +6,11 @@
 PlayTradeX supports read and write operations against EVM-compatible
 smart contracts through its Unity C# API.
 
-`0.9.0-alpha` retains network-aware contract execution and allows
+PlayTradeX supports network-aware contract execution and allows
 transaction-producing writes to use the PlayTradeX identity wallet or a
 configured external wallet.
 
-> **Documentation target:** PlayTradeX `0.9.0-alpha` · Unity `6000.3`\
+> **Documentation target:** PlayTradeX · Unity `6000.3`\
 > PlayTradeX must be initialized before contract APIs are used.
 
 ------------------------------------------------------------------------
@@ -54,7 +54,7 @@ else
 ```
 
 Use the included sample for the exact network-aware `ReadAsync`
-signature exposed by `0.9.0-alpha`.
+signature exposed by the installed package.
 
 ------------------------------------------------------------------------
 
@@ -86,7 +86,7 @@ Write
 
 Because writes create transactions, applications should integrate them
 with the PlayTradeX transaction approval flow. After successful
-submission, `0.9.0-alpha` can later raise `TransactionMined` with a
+submission, PlayTradeX can later raise `TransactionMined` with a
 `Confirmed` or `Reverted` status and the serialized receipt.
 
 See [Transactions → Transaction
@@ -111,7 +111,7 @@ constants rather than raw strings.
 The selected network determines the EVM chain and RPC configuration used
 for the call.
 
-In `0.9.0-alpha`, configured RPC endpoints are validated against that
+Configured RPC endpoints are validated against that
 network's Chain ID. Contract reads use the centralized RPC execution
 path, contribute successful-operation latency measurements, and can be
 routed toward the lowest-latency healthy eligible endpoint after initial
@@ -226,10 +226,10 @@ See [Transactions](transactions.md) for transaction-consent guidance.
 
 ------------------------------------------------------------------------
 
-## `0.9.0-alpha` Production Hardening
+## Production Hardening
 
-Contract writes benefit from the hardened transaction path in
-`0.9.0-alpha`, including deterministic local transaction hashing,
+Contract writes benefit from the hardened transaction path, including
+deterministic local transaction hashing,
 conservative recovery when a dispatched submission has an uncertain
 outcome, nonce reconciliation, and hardened receipt/reconciliation
 monitoring.
@@ -238,12 +238,12 @@ The public contract read/write model remains unchanged.
 
 ------------------------------------------------------------------------
 
-## `0.9.0-alpha` Transaction Changes
+## Transaction Lifecycle
 
 Contract reads continue to use the adaptive, validated RPC routing
 infrastructure.
 
-For contract writes, the post-`0.5` transaction work adds network-scoped
+For contract writes, PlayTradeX provides network-scoped
 request scheduling, internal lifecycle/nonce coordination, and mined
 receipt monitoring. A write still reports successful submission through
 its existing transaction response. Later, `TransactionMined` reports the

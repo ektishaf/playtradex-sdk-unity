@@ -4,9 +4,9 @@
 →](transactions.md)
 
 This guide walks through the minimum setup required to configure and
-initialize PlayTradeX `0.9.0-alpha` in a Unity project.
+initialize PlayTradeX in a Unity project.
 
-> **Documentation target:** PlayTradeX `0.9.0-alpha` · Unity `6000.3`
+> **Documentation target:** PlayTradeX · Unity `6000.3`
 
 ------------------------------------------------------------------------
 
@@ -32,21 +32,24 @@ Choose:
 
 `+ > Install package from git URL...`
 
-Enter:
+Select the desired release from [GitHub Releases](https://github.com/ektishaf/playtradex-sdk-unity/releases) and replace
+`RELEASE_TAG` below with its exact Git tag, including the leading `v`
+if present. Enter the resulting URL:
 
 ``` text
-https://github.com/ektishaf/playtradex-sdk-unity.git#v0.9.0-alpha
+https://github.com/ektishaf/playtradex-sdk-unity.git#RELEASE_TAG
 ```
 
 Using the tagged release is recommended so the project is pinned to this
 exact SDK revision.
 
-You can also add PlayTradeX to `Packages/manifest.json`:
+You can also add PlayTradeX to `Packages/manifest.json` using the same
+release tag in place of `RELEASE_TAG`:
 
 ``` json
 {
   "dependencies": {
-    "com.playtradex.sdk": "https://github.com/ektishaf/playtradex-sdk-unity.git#v0.9.0-alpha"
+    "com.playtradex.sdk": "https://github.com/ektishaf/playtradex-sdk-unity.git#RELEASE_TAG"
   }
 }
 ```
@@ -59,7 +62,7 @@ Open:
 
 `Edit > Project Settings > PlayTradeX`
 
-This is the central configuration surface for `0.9.0-alpha`.
+This is the central configuration surface for PlayTradeX.
 
 PlayTradeX stores project configuration under:
 
@@ -125,7 +128,7 @@ The **Network Name** is the human-readable network name.
 
 A network can contain multiple RPC URLs.
 
-In `0.9.0-alpha`, PlayTradeX validates configured endpoints against the
+PlayTradeX validates configured endpoints against the
 network Chain ID, samples eligible endpoints, records successful
 operation latency, prefers the lowest-latency healthy endpoint after
 sampling, and can automatically fail over after eligible RPC failures.
@@ -134,7 +137,7 @@ retryable operation failures contribute to runtime endpoint health, and
 temporarily unavailable endpoints can enter a cooldown before
 automatically becoming eligible for retry.
 
-> Multiple RPC URLs enable smart routing and failover in `0.9.0-alpha`.
+> Multiple RPC URLs enable smart routing and failover in PlayTradeX.
 > Unmeasured eligible endpoints are sampled before latency preference
 > takes over; concurrent requests retain reservation-aware behavior, and
 > distinct RPC pools maintain independent load-balancer state.
@@ -258,7 +261,7 @@ The sample demonstrates:
 -   Transaction mined events with Confirmed/Reverted receipts
 
 For a first integration, the sample is the recommended reference for the
-exact `0.9.0-alpha` network/wallet API usage.
+exact network/wallet API usage.
 
 ### Sample UI Requirements
 
@@ -275,12 +278,12 @@ targeted Unity Editor version.
 
 ------------------------------------------------------------------------
 
-## `0.9.0-alpha` Release Notes
+## Production Hardening
 
-This release keeps the existing Unity setup flow while hardening native
+The Unity setup flow includes hardened native
 transaction submission/recovery, monitor shutdown behavior, wallet
 handling, and sensitive temporary-data cleanup. No additional project
-configuration is required for these internal hardening changes.
+configuration is required for these internal safeguards.
 
 ------------------------------------------------------------------------
 
@@ -288,7 +291,7 @@ configuration is required for these internal hardening changes.
 
 Add `PlayTradeXLifecycle` to a GameObject in the initial scene.
 
-In `0.9.0-alpha`, network RPC URLs and Chain IDs belong to the
+Network RPC URLs and Chain IDs belong to the
 PlayTradeX network configuration rather than a single lifecycle-level
 network configuration.
 
@@ -320,7 +323,7 @@ object.
 
 ## React to Mined Transaction Events
 
-`0.9.0-alpha` exposes a separate mined event for transactions submitted
+PlayTradeX exposes a separate mined event for transactions submitted
 through `SendEth` and `Write`.
 
 ``` csharp
@@ -363,7 +366,7 @@ Use `PlayTradeXUnity.Ready` to react to initialization and
 
 ## Network and Wallet Selection
 
-The `0.9.0-alpha` execution model is:
+The PlayTradeX execution model is:
 
 ``` text
 Operation
@@ -438,7 +441,7 @@ If PlayTradeX is not ready or an operation fails, verify:
 7.  Generated network/wallet classes were regenerated after ID changes.
 8.  Dependent code waits for `PlayTradeXUnity.Ready` or checks
     `PlayTradeXLifecycle.IsInitialized`.
-9.  The current build target is supported by `0.9.0-alpha`.
+9.  The current build target is supported by PlayTradeX.
 10. Android is using API Level 26+ and arm64-v8a.
 
 ------------------------------------------------------------------------

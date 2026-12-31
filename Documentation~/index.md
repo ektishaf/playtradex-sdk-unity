@@ -6,12 +6,11 @@ PlayTradeX is a native blockchain SDK with a Unity C# interface for
 integrating EVM-compatible blockchain functionality into games and
 interactive applications.
 
-This documentation targets **PlayTradeX SDK `0.9.0-alpha`** and **Unity
+This documentation targets **PlayTradeX SDK** and **Unity
 `6000.3`**.
 
-> **Current Alpha platforms:** Windows x64 and Android arm64-v8a\
+> **Supported platforms:** Windows x64 and Android arm64-v8a\
 > **Android minimum:** API Level 26\
-> **Release status:** Alpha / Pre-release\
 > **Configuration:** `Edit > Project Settings > PlayTradeX`
 
 ------------------------------------------------------------------------
@@ -65,13 +64,12 @@ The Unity package also includes a sample demonstrating:
 
 ------------------------------------------------------------------------
 
-## What's New in `0.9.0-alpha`
+## SDK Capabilities
 
-`0.9.0-alpha` focuses on production hardening of the request,
-transaction, wallet, monitoring, and sensitive-data paths established by
-the earlier Alpha releases.
+PlayTradeX includes production-oriented request, transaction, wallet,
+monitoring, and sensitive-data safeguards.
 
-Major additions and hardening include:
+Major capabilities include:
 
 -   Request Pipeline with concurrent independent work and network-scoped
     sequential queues
@@ -162,7 +160,7 @@ Initialization](getting-started.md#sdk-initialization).
 
 ## Execution Model
 
-`0.9.0-alpha` retains the separation between network selection and
+PlayTradeX maintains the separation between network selection and
 transaction signing.
 
 ``` text
@@ -187,7 +185,7 @@ source and may enter the transaction-consent flow.
 
 ## Platform Support
 
-Platform Architecture `0.9.0-alpha`
+Platform Architecture Status
 
 ------------------------------------------------------------------------
 
@@ -200,7 +198,7 @@ loading, and Storage Access Framework wallet workflows.
 
 ------------------------------------------------------------------------
 
-## Important Alpha Notes
+## Important Integration Notes
 
 -   Use PlayTradeX operations only after successful SDK initialization.
 -   Configure networks centrally under `Project Settings > PlayTradeX`.
@@ -213,14 +211,13 @@ loading, and Storage Access Framework wallet workflows.
 -   Never log private keys, wallet passwords, or exported wallet
     contents.
 -   Test wallet, transaction, network, and contract behavior thoroughly
-    before using the Alpha SDK with assets of significant value.
+    before using the SDK with assets of significant value.
 
 ------------------------------------------------------------------------
 
-## Roadmap to `1.0.0`
+## Roadmap
 
-The planned December `1.0.0` release is intended to expand the current
-foundation with:
+Future development is intended to expand the current foundation with:
 
 -   Unreal Engine support with an included sample
 -   Continued Unity support and sample improvements
@@ -232,14 +229,16 @@ foundation with:
 -   Expanded SDK tooling and documentation
 -   Production-readiness work
 
-> Roadmap targets may evolve before the stable release.
+> Roadmap targets may evolve.
 
 ------------------------------------------------------------------------
 
-## Version
+## Compatibility and Version
+
+See [package.json](../package.json) for the SDK version associated with
+this revision and [GitHub Releases](https://github.com/ektishaf/playtradex-sdk-unity/releases) for available release tags.
 
 ``` text
-PlayTradeX SDK: 0.9.0-alpha
 Unity:           6000.3
 Windows:         x64
 Android:         arm64-v8a

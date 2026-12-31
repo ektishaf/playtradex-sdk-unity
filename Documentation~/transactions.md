@@ -7,10 +7,10 @@ PlayTradeX supports native EVM currency operations and
 transaction-producing smart contract operations through its Unity C#
 API.
 
-`0.9.0-alpha` retains network-aware execution and support for both the
+PlayTradeX supports network-aware execution for both the
 PlayTradeX identity wallet and configured external wallets.
 
-> **Documentation target:** PlayTradeX `0.9.0-alpha` · Unity `6000.3`\
+> **Documentation target:** PlayTradeX · Unity `6000.3`\
 > PlayTradeX must be initialized before transaction APIs are used.
 
 ------------------------------------------------------------------------
@@ -37,7 +37,7 @@ Use the generated `GeneratedNetworks` and `GeneratedWallets` identifiers
 where appropriate.
 
 The included sample is the compile-ready reference for the exact
-`0.9.0-alpha` Unity overloads.
+Unity overloads.
 
 ------------------------------------------------------------------------
 
@@ -112,7 +112,7 @@ string readable =
 
 ## Native Balance
 
-Native balance queries are network-aware in `0.9.0-alpha`.
+Native balance queries are network-aware in PlayTradeX.
 
 Select the configured network whose native currency balance should be
 queried and, where the API path requires a wallet selection, select the
@@ -231,7 +231,7 @@ The included sample demonstrates the transaction-consent flow.
 ## Submission Responses and Mined Events
 
 `SendEth` and transaction-producing contract writes have two distinct
-observable stages in `0.9.0-alpha`.
+observable stages in PlayTradeX.
 
 ### Submission Response
 
@@ -298,7 +298,7 @@ data while diagnosing failures.
 
 ------------------------------------------------------------------------
 
-## `0.9.0-alpha` Submission Recovery
+## Submission Recovery
 
 Before submission, PlayTradeX derives the expected transaction hash from
 the signed raw transaction. If a submission request has already been
@@ -314,7 +314,7 @@ submission result, while a later mined event remains the terminal
 
 ## Transaction Lifecycle and Nonce Coordination
 
-`0.7.0-alpha` introduced internal lifecycle coordination for
+PlayTradeX provides internal lifecycle coordination for
 transaction-producing operations.
 
 For concurrent approved transactions using the same signer and
@@ -336,7 +336,7 @@ mean one transaction waits for another transaction to be mined.
 
 Networks can contain multiple RPC URLs.
 
-In `0.9.0-alpha`, PlayTradeX validates RPC endpoints against the
+PlayTradeX validates RPC endpoints against the
 configured network Chain ID before accepting them for execution. An
 endpoint that reports the wrong chain is rejected.
 
@@ -357,7 +357,7 @@ Transaction preparation resolves and retains its selected RPC so that
 approval/submission continues with the prepared endpoint rather than
 unnecessarily rebalancing after user consent.
 
-> `0.9.0-alpha` combines latency-aware smart routing with RPC
+> PlayTradeX combines latency-aware smart routing with RPC
 > validation, health tracking, automatic failover, and endpoint
 > recovery.
 

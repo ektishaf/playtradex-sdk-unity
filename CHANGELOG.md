@@ -11,12 +11,9 @@ capabilities, behavioral changes, and known limitations.
 
 ## \[Unreleased\]
 
-Development toward the stable `1.0.0` release is ongoing.
+### Future development
 
-### Planned for 1.0.0
-
-The following capabilities are currently planned for the December
-`1.0.0` release:
+Planned areas of development include:
 
 -   Unreal Engine support with an included sample.
 -   Continued Unity support and sample improvements.
@@ -27,14 +24,30 @@ The following capabilities are currently planned for the December
 -   Continued network and RPC reliability improvements.
 -   Expanded production-readiness work across supported platforms.
 
-> Planned features and platform targets may change before the stable
-> `1.0.0` release.
+> Planned features and platform targets may change.
 
 ------------------------------------------------------------------------
 
-## \[0.8.0-alpha\] - 2026-10-02
+## Stable Release and Production Hardening - 2026-12-31
 
-### Transaction Events & Monitoring Alpha
+The first stable Unity SDK release consolidates the earlier development
+milestones and production hardening work.
+
+-   Deterministic local signed-transaction hashing and ambiguous submission recovery.
+-   Safe nonce reconciliation for uncertain broadcast outcomes.
+-   Hardened request-pipeline, receipt-monitor, and reconciliation-monitor shutdown behavior.
+-   Expanded sensitive wallet, signing, request-header, and temporary-data cleanup.
+-   Wallet, transaction, concurrency, Release DLL, and Unity smoke-test validation.
+
+Supported Unity targets remain Windows x64 and Android arm64-v8a.
+
+See [GitHub Releases](https://github.com/ektishaf/playtradex-sdk-unity/releases) for the release tags associated with the
+SDK milestones, and [package.json](package.json) for the current package
+version. Historical milestones below retain their dates and feature names.
+
+------------------------------------------------------------------------
+
+## Transaction Events & Monitoring Alpha - 2026-10-02
 
 This release adds mined transaction monitoring and public transaction
 events for transaction-producing `SendEth` and `Write` operations.
@@ -81,7 +94,7 @@ transaction is mined, carrying the receipt and a terminal `Confirmed` or
     `Reverted`.
 -   Event callbacks are forwarded to Unity's main thread by the managed
     Unity layer.
--   Existing `0.5` through `0.7` transaction, RPC, wallet, and
+-   Existing transaction, RPC, wallet, and
     request-pipeline behavior remains intact.
 
 ### Supported Platforms
@@ -102,9 +115,7 @@ Unity 6000.3
 
 ------------------------------------------------------------------------
 
-## \[0.7.0-alpha\] - 2026-10-02
-
-### Transaction Lifecycle Alpha
+## Transaction Lifecycle Alpha - 2026-10-02
 
 This release introduces internal transaction lifecycle coordination for
 concurrent transaction-producing operations while preserving the
@@ -165,11 +176,9 @@ submission state transitions, and terminal nonce/coordinator cleanup.
 
 ------------------------------------------------------------------------
 
-## \[0.6.0-alpha\] - 2026-10-02
+## Request Pipeline & Adaptive RPC Scoring Alpha - 2026-10-02
 
-### Request Pipeline & Adaptive RPC Scoring Alpha
-
-This release builds on `0.5.0-alpha` Smart RPC Routing with a
+This release builds on the Smart RPC Routing milestone with a
 centralized request pipeline and adaptive RPC scoring.
 
 ### Added
@@ -217,12 +226,10 @@ cooldown/recovery, and controlled exploration.
 
 ------------------------------------------------------------------------
 
-## \[0.5.0-alpha\] - 2026-10-02
-
-### Smart RPC Routing Alpha
+## Smart RPC Routing Alpha - 2026-10-02
 
 This release builds on the health-aware RPC load balancing introduced in
-`0.4.0-alpha` by adding runtime latency measurement and latency-aware
+the Health-Aware RPC Load Balancing milestone by adding runtime latency measurement and latency-aware
 endpoint selection. PlayTradeX now samples eligible RPC endpoints,
 learns successful operation latency over time, and prefers the
 lowest-latency healthy endpoint while preserving automatic failover,
@@ -309,7 +316,7 @@ prepared transaction.
 ### API Compatibility
 
 This release does **not require changes to the existing public Unity
-API** used by `0.4.0-alpha`. Smart RPC routing is implemented within the
+API** used by the Health-Aware RPC Load Balancing milestone. Smart RPC routing is implemented within the
 native networking infrastructure.
 
 Existing Unity integrations can adopt the updated package/native
@@ -317,7 +324,7 @@ binaries without migrating their network/wallet-facing blockchain calls.
 
 ### Validation
 
-The `0.5.0-alpha` routing implementation was validated with
+The Smart RPC Routing implementation was validated with
 deterministic local RPC tests covering:
 
 -   Initial sampling across three eligible endpoints with different
@@ -348,12 +355,10 @@ Unity 6000.3
 
 ------------------------------------------------------------------------
 
-## \[0.4.0-alpha\] - 2026-10-01
-
-### Health-Aware RPC Load Balancing Alpha
+## Health-Aware RPC Load Balancing Alpha - 2026-10-01
 
 This release builds on the RPC validation and automatic failover
-introduced in `0.3.0-alpha` by adding health-aware round-robin load
+introduced in the Multi-RPC Reliability milestone by adding health-aware round-robin load
 balancing across eligible RPC endpoints, concurrent reservation
 protection, failover-aware cursor correction, runtime endpoint health
 cooldown/re-entry, and isolated load-balancer state for distinct RPC
@@ -464,7 +469,7 @@ The release continues to target **Unity 6000.3** with native support for
 
 #### Load Balancing and Failover
 
-`0.4.0-alpha` combines **load balancing** and **automatic failover**.
+This milestone combines **load balancing** and **automatic failover**.
 Healthy eligible endpoints are intentionally distributed using
 round-robin starting positions. If the selected endpoint experiences an
 eligible failure, execution can continue through the configured pool.
@@ -494,7 +499,7 @@ consistency.
 ### API Compatibility
 
 This release does **not require changes to the existing public Unity
-API** used by `0.3.0-alpha`. RPC load balancing is implemented within
+API** used by the Multi-RPC Reliability milestone. RPC load balancing is implemented within
 the native networking infrastructure.
 
 Existing Unity integrations can adopt the updated package/native
@@ -518,9 +523,7 @@ Unity 6000.3
 
 ------------------------------------------------------------------------
 
-## \[0.3.0-alpha\] - 2026-10-01
-
-### Multi-RPC Reliability and Automatic Failover Alpha
+## Multi-RPC Reliability and Automatic Failover Alpha - 2026-10-01
 
 This release strengthens the **PlayTradeX SDK for Unity** networking
 layer with automatic RPC endpoint validation, chain-aware endpoint
@@ -528,7 +531,7 @@ selection, RPC failover, validation caching, concurrent validation
 synchronization, and improved transaction RPC consistency.
 
 Building on the multi-network and multi-RPC configuration introduced in
-`0.2.0-alpha`, this release makes configured RPC endpoints an active
+the Multi-Network and Multi-Wallet milestone, this release makes configured RPC endpoints an active
 reliability mechanism during blockchain operations.
 
 The release continues to target **Unity 6000.3** with native support for
@@ -653,7 +656,7 @@ The release continues to target **Unity 6000.3** with native support for
 
 #### Network Reliability
 
--   Multiple RPC endpoints introduced in `0.2.0-alpha` are now actively
+-   Multiple RPC endpoints introduced in the Multi-Network and Multi-Wallet milestone are now actively
     used as a reliability mechanism.
 -   RPC endpoint selection is no longer limited to simply using the
     first configured endpoint.
@@ -746,7 +749,7 @@ endpoint selection.
 
 #### Failover vs. Load Balancing
 
-`0.3.0-alpha` introduces **RPC reliability and automatic failover**, not
+This milestone introduces **RPC reliability and automatic failover**, not
 RPC load balancing.
 
 Multiple configured endpoints provide alternatives when endpoints are
@@ -760,12 +763,12 @@ RPC load balancing is planned for a future SDK release.
 ### API Compatibility
 
 This release does **not require changes to the existing public Unity
-API** introduced in `0.2.0-alpha`.
+API** introduced in the Multi-Network and Multi-Wallet milestone.
 
 The multi-RPC validation and failover behavior is implemented primarily
 within the native networking infrastructure.
 
-Existing Unity integrations using the `0.2.0-alpha` public API can adopt
+Existing Unity integrations using the earlier multi-network public API can adopt
 the updated native binaries without migrating their Unity-facing
 blockchain calls.
 
@@ -789,9 +792,7 @@ Unity 6000.3
 
 ------------------------------------------------------------------------
 
-## \[0.2.0-alpha\] - 2026-09-30
-
-### Multi-Network, Multi-Wallet and Developer Tooling Alpha
+## Multi-Network, Multi-Wallet and Developer Tooling Alpha - 2026-09-30
 
 This release significantly expands the **PlayTradeX SDK for Unity** with
 configurable multi-network support, multiple wallet configurations,

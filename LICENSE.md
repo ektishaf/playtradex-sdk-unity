@@ -1,6 +1,6 @@
 # PlayTradeX SDK License
 
-**Version 1.0 — 2026**
+**License Version 1.0 (2026)**
 
 Copyright © 2026 PlayTradeX. All rights reserved.
 

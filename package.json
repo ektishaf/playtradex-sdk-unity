@@ -1,8 +1,8 @@
 {
   "name": "com.playtradex.sdk",
-  "version": "0.9.0-alpha",
+  "version": "1.0.0",
   "displayName": "PlayTradeX SDK",
-  "description": "PlayTradeX SDK 0.9.0-alpha focuses on production hardening of the Unity blockchain SDK.\n\n0.9.0 - Production Hardening\n• Deterministic local signed-transaction hashing and ambiguous submission recovery\n• Safe nonce reconciliation for uncertain broadcast outcomes\n• Hardened request-pipeline, receipt-monitor, and reconciliation-monitor shutdown behavior\n• Expanded sensitive wallet, signing, request-header, and temporary-data cleanup\n• Wallet, transaction, concurrency, Release DLL, and Unity smoke-test validation",
+  "description": "PlayTradeX SDK provides native EVM blockchain infrastructure for Unity games and interactive applications.\n\nProduction Hardening\n• Deterministic local signed transaction hashing and ambiguous submission recovery\n• Safe nonce reconciliation for uncertain broadcast outcomes\n• Hardened request pipeline, receipt monitor, and reconciliation monitor shutdown behavior\n• Expanded sensitive wallet, signing, request header, and temporary data cleanup\n• Wallet, transaction, concurrency, Release DLL, and Unity smoke test validation",
   "unity": "6000.3",
   "documentationUrl": "https://github.com/ektishaf/playtradex-sdk-unity/blob/main/Documentation~/index.md",
   "licensesUrl": "https://github.com/ektishaf/playtradex-sdk-unity/blob/main/LICENSE.md",
@@ -26,7 +26,7 @@
   "samples": [
     {
       "displayName": "PlayTradeX Sample",
-      "description": "PlayTradeX SDK 0.9.0-alpha Unity sample covering the SDK capabilities developed from 0.6.0 through 0.9.0.\n\n0.6.0 • Request Pipeline & Adaptive RPC Scoring\n• Demonstrates normal Unity operations using concurrent and network scoped request scheduling with adaptive RPC routing\n\n0.7.0 • Transaction Lifecycle\n• Demonstrates transaction consent, submission, concurrent transaction lifecycle behavior, and nonce coordination\n\n0.8.0 • Events & Monitoring\n• Demonstrates separate submission responses and later TransactionMined events\n• Displays Confirmed and Reverted status, transaction hash, network and chain information, and mined receipt\n\n0.9.0 • Production Hardening\n• Demonstrates the hardened transaction submission and monitoring flow\n• Includes deterministic local transaction hashing and ambiguous submission recovery behavior\n• Benefits from safe nonce reconciliation and hardened receipt and reconciliation monitoring\n• Uses the hardened wallet, signing, request handling, and sensitive data cleanup paths",
+      "description": "PlayTradeX SDK Unity sample demonstrating the SDK capabilities.\n\nRequest Pipeline & Adaptive RPC Scoring\n• Demonstrates normal Unity operations using concurrent and network scoped request scheduling with adaptive RPC routing\n\nTransaction Lifecycle\n• Demonstrates transaction consent, submission, concurrent transaction lifecycle behavior, and nonce coordination\n\nEvents & Monitoring\n• Demonstrates separate submission responses and later TransactionMined events\n• Displays Confirmed and Reverted status, transaction hash, network and chain information, and mined receipt\n\nProduction Hardening\n• Demonstrates the hardened transaction submission and monitoring flow\n• Includes deterministic local transaction hashing and ambiguous submission recovery behavior\n• Benefits from safe nonce reconciliation and hardened receipt and reconciliation monitoring\n• Uses the hardened wallet, signing, request handling, and sensitive data cleanup paths",
       "path": "Samples~/PlayTradeX"
     }
   ]

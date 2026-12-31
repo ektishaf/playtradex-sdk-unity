@@ -2,7 +2,7 @@
 
 [← Smart Contracts](contracts.md) · [Documentation Home](index.md)
 
-PlayTradeX `0.9.0-alpha` supports two wallet concepts:
+PlayTradeX supports two wallet concepts:
 
 1.  The native **PlayTradeX identity wallet**
 2.  Developer-configured **external wallets**
@@ -12,7 +12,7 @@ platform-specific secure storage. External wallets can be configured in
 Unity Project Settings and selected through wallet IDs for transaction
 execution.
 
-> **Documentation target:** PlayTradeX `0.9.0-alpha` · Unity `6000.3`
+> **Documentation target:** PlayTradeX · Unity `6000.3`
 
 ------------------------------------------------------------------------
 
@@ -36,8 +36,7 @@ PlayTradeX Wallet Sources
 Normal blockchain operations should begin only after PlayTradeX
 initialization succeeds.
 
-Wallet configuration remains compatible with the earlier Alpha releases.
-`0.9.0-alpha` adds request scheduling, internal transaction
+PlayTradeX provides request scheduling, internal transaction
 lifecycle/nonce coordination, and mined transaction monitoring around
 transaction-producing operations while preserving the existing
 identity-wallet and configured external-wallet model.
@@ -65,7 +64,7 @@ Its lifecycle includes:
 
 ## Configured External Wallets
 
-`0.9.0-alpha` retains application-managed wallet configuration under:
+PlayTradeX supports application-managed wallet configuration under:
 
 `Edit > Project Settings > PlayTradeX`
 
@@ -137,7 +136,7 @@ Read-only contract operations generally do not require a signing wallet.
 
 Native transfers and contract writes do.
 
-Use the included `0.9.0-alpha` sample as the compile-ready reference for
+Use the included sample as the compile-ready reference for
 exact wallet-aware API overloads.
 
 ------------------------------------------------------------------------
@@ -147,7 +146,7 @@ exact wallet-aware API overloads.
 PlayTradeX uses platform-specific secure storage where appropriate for
 the native identity-wallet lifecycle.
 
-On Android, the Alpha integration uses Android Keystore-backed secure
+On Android, the SDK integration uses Android Keystore-backed secure
 storage.
 
 Application code should never copy private keys into:
@@ -198,8 +197,6 @@ persistent wallet state.
 
 ### Required Flow
 
-For `0.9.0-alpha`:
-
 1.  Initialize PlayTradeX.
 2.  Import the wallet.
 3.  Verify that the import succeeded.
@@ -249,16 +246,16 @@ The Android integration includes:
 
 ------------------------------------------------------------------------
 
-## `0.9.0-alpha` Wallet Hardening
+## Wallet Hardening
 
-`0.9.0-alpha` expands cleanup of temporary private-key material used by
+PlayTradeX performs cleanup of temporary private-key material used by
 the native wallet and transaction-signing paths. Identity-wallet
 persistence, encrypted export/import replacement, and missing-key
 recovery behavior were also covered by release regression and stress
 testing.
 
-These changes do not alter the Unity wallet-selection model or the
-existing identity/external-wallet concepts.
+These safeguards apply to the Unity wallet-selection model and the
+identity/external-wallet concepts.
 
 ------------------------------------------------------------------------
 

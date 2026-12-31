@@ -11,12 +11,11 @@ execution, and platform-specific code into gameplay systems.
 The Unity package provides a developer-friendly C# layer while the core
 blockchain functionality remains inside the native PlayTradeX SDK.
 
-> **Current Release:** `0.9.0-alpha`\
 > **Unity:** `6000.3`\
-> **Status:** Alpha / Pre-release\
 > **Supported Platforms:** Windows x64 and Android arm64-v8a\
 > **Configuration:** `Edit > Project Settings > PlayTradeX`\
-> **Stable Target:** `1.0.0` planned for December
+> **Package version:** [package.json](package.json)\
+> **Releases:** [GitHub Releases](https://github.com/ektishaf/playtradex-sdk-unity/releases)
 
 ------------------------------------------------------------------------
 
@@ -31,8 +30,7 @@ PlayTradeX puts those responsibilities behind a Unity-oriented SDK so
 game code can work with **configured networks**, **wallet IDs**, and
 familiar asynchronous operations.
 
-`0.9.0-alpha` hardens the SDK foundation for production-oriented Alpha
-testing with:
+PlayTradeX provides production-oriented blockchain infrastructure with:
 
 -   Request Pipeline with independent concurrent work and network-scoped
     sequential queues
@@ -67,7 +65,7 @@ testing with:
 -   Identity-wallet and external-wallet execution
 -   Built-in EVM testnet presets and generated network/wallet constants
 -   Centralized Unity Project Settings
--   Windows x64 and Android arm64-v8a Alpha support
+-   Windows x64 and Android arm64-v8a support
 
 ------------------------------------------------------------------------
 
@@ -138,15 +136,15 @@ testing with:
 
 # Platform Support
 
-  Platform   Architecture   `0.9.0-alpha`
+  Platform   Architecture   Status
   ---------- -------------- ---------------------
-  Windows    x64            **Alpha Supported**
-  Android    arm64-v8a      **Alpha Supported**
+  Windows    x64            **Supported**
+  Android    arm64-v8a      **Supported**
   macOS      ---            Planned
   Linux      ---            Planned
   iOS        ---            Planned
 
-Windows and Android are the supported targets for `0.9.0-alpha`.
+Windows and Android are the supported targets for the Unity SDK.
 
 ------------------------------------------------------------------------
 
@@ -162,26 +160,29 @@ Choose:
 
 `+ > Install package from git URL...`
 
-Enter:
+Select the desired release from [GitHub Releases](https://github.com/ektishaf/playtradex-sdk-unity/releases) and
+replace `RELEASE_TAG` below with its exact Git tag, including the leading
+`v` if present. Enter the resulting URL:
 
 ``` text
-https://github.com/ektishaf/playtradex-sdk-unity.git#v0.9.0-alpha
+https://github.com/ektishaf/playtradex-sdk-unity.git#RELEASE_TAG
 ```
 
 Using the tagged release is strongly recommended.
 
-The `#v0.9.0-alpha` revision pins the project to this exact SDK release
+The Git tag after `#` pins the project to the selected SDK release
 instead of following changes on the repository branch.
 
 ## `manifest.json`
 
 You can also add PlayTradeX directly to the project's
-`Packages/manifest.json`:
+`Packages/manifest.json` using the same release tag in place of
+`RELEASE_TAG`:
 
 ``` json
 {
   "dependencies": {
-    "com.playtradex.sdk": "https://github.com/ektishaf/playtradex-sdk-unity.git#v0.9.0-alpha"
+    "com.playtradex.sdk": "https://github.com/ektishaf/playtradex-sdk-unity.git#RELEASE_TAG"
   }
 }
 ```
@@ -204,8 +205,8 @@ You can also add PlayTradeX directly to the project's
 
 # Quick Start
 
-`0.9.0-alpha` retains centralized network and wallet configuration in
-Unity Project Settings and adds **automatic RPC validation and
+PlayTradeX centralizes network and wallet configuration in
+Unity Project Settings and provides **automatic RPC validation and
 failover** across the RPC endpoints configured for each network.
 
 You no longer need to treat a single RPC URL and Chain ID on a scene
@@ -349,7 +350,7 @@ Block Explorer URL: https://testnet.bscscan.com
 
 A network can contain multiple RPC URLs.
 
-In `0.9.0-alpha`, these endpoints are actively used by the native RPC
+These endpoints are actively used by the native RPC
 reliability layer rather than serving only as configuration
 alternatives.
 
@@ -366,7 +367,7 @@ validation work.
 Use reliable HTTPS endpoints appropriate for the network being
 configured.
 
-> **Load balancing + failover:** `0.9.0-alpha` samples eligible
+> **Load balancing + failover:** PlayTradeX samples eligible
 > endpoints, learns successful operation latency, and prefers the
 > lowest-latency healthy endpoint while preserving automatic failover
 > when an endpoint encounters an eligible failure.
@@ -375,8 +376,7 @@ configured.
 
 # 4. Built-in Testnet Presets
 
-`0.9.0-alpha` retains the package-owned EVM testnet presets introduced
-in earlier Alpha releases.
+PlayTradeX includes package-owned EVM testnet presets.
 
 In the **Networks** section, PlayTradeX provides:
 
@@ -427,7 +427,7 @@ Preset data includes:
 
 > Public RPC endpoints are external infrastructure and can change
 > independently of PlayTradeX. Configure multiple valid endpoints when
-> practical so `0.9.0-alpha` can sample endpoint performance, prefer
+> practical so PlayTradeX can sample endpoint performance, prefer
 > lower-latency healthy endpoints, and fail over when an eligible
 > endpoint becomes unavailable.
 
@@ -467,7 +467,7 @@ If you rename a network ID, regenerate the class.
 Wallets are managed from the **Wallets** section of PlayTradeX Project
 Settings.
 
-`0.9.0-alpha` supports application-managed wallet configuration in
+PlayTradeX supports application-managed wallet configuration in
 addition to the native PlayTradeX identity wallet.
 
 A configured external wallet can contain:
@@ -533,7 +533,7 @@ application's startup scene.
 The lifecycle component initializes the required platform integration
 and native PlayTradeX SDK using the PlayTradeX project configuration.
 
-For `0.9.0-alpha`, **RPC URLs and Chain IDs belong to network
+**RPC URLs and Chain IDs belong to network
 configuration**. The native SDK validates configured RPC endpoints
 against the network Chain ID and can fail over between eligible
 endpoints.
@@ -572,7 +572,7 @@ Use the `Ready` event when code should react to initialization and
 
 # Network and Wallet Execution Model
 
-`0.9.0-alpha` separates **which network to use** from **which wallet
+PlayTradeX separates **which network to use** from **which wallet
 signs a transaction**.
 
 ``` text
@@ -594,7 +594,7 @@ Blockchain Operation
 Applications are therefore no longer designed around one globally
 hardcoded chain.
 
-Within the selected network, `0.9.0-alpha` resolves a validated RPC
+Within the selected network, PlayTradeX resolves a validated RPC
 endpoint and can fail over when an eligible endpoint encounters a
 retryable failure. Different configured networks retain their own
 endpoint sets and can execute operations concurrently.
@@ -635,7 +635,7 @@ string readable =
 Debug.Log(readable);
 ```
 
-Use the network-aware API demonstrated by the included `0.9.0-alpha`
+Use the network-aware API demonstrated by the included
 sample when selecting a configured network and wallet. Native balance
 operations benefit from the SDK's validated RPC resolution and failover
 infrastructure.
@@ -719,7 +719,7 @@ string amountWei =
     PlayTradeXUnits.ToWei("0.01");
 ```
 
-In `0.9.0-alpha`, transaction execution is network-aware and can use
+Transaction execution is network-aware and can use
 either:
 
 -   The PlayTradeX identity wallet, or
@@ -779,11 +779,10 @@ network and retains that RPC through the approval/submission flow.
 
 ------------------------------------------------------------------------
 
-# Request Pipeline, Transaction Lifecycle, Events & RPC Reliability in `0.9.0-alpha`
+# Request Pipeline, Transaction Lifecycle, Events & RPC Reliability
 
-`0.9.0-alpha` builds on the validation, failover, and health-aware
-load-balancing foundation from earlier Alpha releases with latency-aware
-smart routing across eligible RPC endpoints.
+PlayTradeX combines validation, failover, and health-aware load balancing
+with latency-aware smart routing across eligible RPC endpoints.
 
 For supported RPC operations, the native SDK can:
 
@@ -817,7 +816,7 @@ Transaction metadata operations such as nonce retrieval, gas estimation,
 priority-fee retrieval, and latest base-fee retrieval continue to run
 concurrently while using the centralized RPC infrastructure.
 
-> `0.9.0-alpha` combines RPC **latency-aware routing, load balancing,
+> PlayTradeX combines RPC **latency-aware routing, load balancing,
 > validation, health tracking, and automatic failover**.
 
 ------------------------------------------------------------------------
@@ -866,7 +865,7 @@ See the included sample for the complete transaction-consent UI flow.
 
 # Transaction Monitoring and Mined Events
 
-`0.9.0-alpha` separates transaction **submission** from later **mined
+PlayTradeX separates transaction **submission** from later **mined
 confirmation**.
 
 `SendEth` and `Write` continue to return their normal transaction
@@ -1026,7 +1025,7 @@ API Level 26+
 Broad storage permissions are not required for the Storage Access
 Framework wallet workflow.
 
-For `0.9.0-alpha`, unnecessary debug/symbol information is stripped from
+Unnecessary debug/symbol information is stripped from
 the distributed Android Release library, reducing `libPlayTradeXSDK.so`
 from approximately **44 MB to 10 MB**.
 
@@ -1034,15 +1033,16 @@ from approximately **44 MB to 10 MB**.
 
 # PlayTradeX Updater
 
-`0.9.0-alpha` includes PlayTradeX package update tooling.
+PlayTradeX includes package update tooling.
 
 The updater provides information about the installed package and
 available PlayTradeX releases.
 
-For Git installations, install tagged releases whenever possible:
+For Git installations, install tagged releases whenever possible.
+Replace `RELEASE_TAG` with the exact tag from [GitHub Releases](https://github.com/ektishaf/playtradex-sdk-unity/releases):
 
 ``` text
-https://github.com/ektishaf/playtradex-sdk-unity.git#v0.9.0-alpha
+https://github.com/ektishaf/playtradex-sdk-unity.git#RELEASE_TAG
 ```
 
 A tagged installation gives the project a reproducible SDK revision.
@@ -1159,21 +1159,17 @@ Applications integrating PlayTradeX should follow these rules:
 
 ------------------------------------------------------------------------
 
-# Migrating to `0.9.0-alpha`
+# Upgrading PlayTradeX
 
-## From `0.4.0-alpha`
+## From earlier multi-network and multi-wallet integrations
 
-The public Unity network/wallet API used by `0.4.0-alpha` remains
-compatible with `0.9.0-alpha`.
-
-The major change is inside the native RPC infrastructure. Existing
-multi-RPC network configurations now gain latency-aware smart routing in
-addition to the validation and automatic failover behavior introduced in
-`0.3.0-alpha`.
+Review the installed package API and the included sample when upgrading.
+The native RPC infrastructure supports latency-aware smart routing,
+validation, and automatic failover across configured RPC endpoints.
 
 When upgrading:
 
-1.  Update the package/tag to `v0.9.0-alpha`.
+1.  Update the package to the desired tagged release.
 2.  Keep the existing PlayTradeX Project Settings network and wallet
     configuration.
 3.  Verify that each configured network has the correct Chain ID.
@@ -1191,11 +1187,10 @@ When upgrading:
 > already prepared transaction retains its selected RPC through
 > approval/submission.
 
-## From `0.1.0-alpha`
+## From legacy single-network integrations
 
-Projects upgrading directly from `0.1.0-alpha` must also adopt the
-centralized multi-network and multi-wallet configuration introduced in
-`0.2.0-alpha`.
+Projects using legacy single-network configuration must adopt the
+centralized multi-network and multi-wallet configuration.
 
 ``` text
 Project Settings > PlayTradeX
@@ -1216,13 +1211,9 @@ Latency-aware validated RPC routing + failover
 
 ## Move network configuration into the **Networks** section, configure one or more RPC endpoints per network, generate the network/wallet constants, and use the current sample as the integration reference.
 
-# Alpha Notice
+# Production Use
 
-PlayTradeX `0.9.0-alpha` is a prerelease intended for development,
-integration testing, and developer feedback.
-
-APIs, configuration structures, behavior, platform support, and package
-structure may change before the stable `1.0.0` release.
+Review the release notes and test integration behavior when upgrading.
 
 Developers should thoroughly test wallet and transaction functionality
 in their own environment before using PlayTradeX with assets of
@@ -1230,15 +1221,15 @@ significant value.
 
 ------------------------------------------------------------------------
 
-# Roadmap to PlayTradeX `1.0.0`
+# Roadmap
 
-`0.9.0-alpha` builds on multi-network execution with latency-aware smart
+PlayTradeX builds on multi-network execution with latency-aware smart
 RPC routing while preserving chain validation, automatic failover,
 runtime health tracking, validation caching, concurrent reservation
 protection, and transaction RPC consistency.
 
-The planned December `1.0.0` release is intended to expand the SDK
-further across engines and platforms.
+Future development aims to expand the SDK further across engines and
+platforms.
 
 Planned areas include:
 
@@ -1254,8 +1245,7 @@ Planned areas include:
 -   **Expanded SDK tooling and documentation**.
 -   **Production-readiness work** across supported platforms.
 
-> Roadmap items are planned targets and may change as the SDK approaches
-> the stable release.
+> Roadmap items are planned targets and may change.
 
 ------------------------------------------------------------------------
 
@@ -1273,8 +1263,6 @@ corresponding to the installed SDK version.
 ------------------------------------------------------------------------
 
 # Contributing & Feedback
-
-PlayTradeX is currently in Alpha.
 
 Developer feedback from real Unity integrations is valuable for
 improving:
@@ -1310,6 +1298,6 @@ See `LICENSE.md` for licensing information.
 
 ------------------------------------------------------------------------
 
-**PlayTradeX --- native blockchain infrastructure for game developers.**
+**PlayTradeX - native blockchain infrastructure for game developers.**
 
 Copyright © 2026 PlayTradeX.
