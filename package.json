@@ -1,6 +1,6 @@
 {
   "name": "com.playtradex.sdk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "displayName": "PlayTradeX SDK",
   "description": "PlayTradeX SDK provides native EVM blockchain infrastructure for Unity games and interactive applications.\n\nProduction Hardening\n• Deterministic local signed transaction hashing and ambiguous submission recovery\n• Safe nonce reconciliation for uncertain broadcast outcomes\n• Hardened request pipeline, receipt monitor, and reconciliation monitor shutdown behavior\n• Expanded sensitive wallet, signing, request header, and temporary data cleanup\n• Wallet, transaction, concurrency, Release DLL, and Unity smoke test validation",
   "unity": "6000.3",
